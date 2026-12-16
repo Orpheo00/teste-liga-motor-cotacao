@@ -24,24 +24,24 @@ export default async function PaginaDeLogin({
       <section className="relative hidden overflow-hidden bg-casco p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div
           aria-hidden="true"
-          className="absolute -top-40 -right-40 h-[38rem] w-[38rem] rounded-full bg-cereja-500/15 blur-3xl"
+          className="absolute -top-40 -right-40 h-[38rem] w-[38rem] rounded-full bg-destaque-500/15 blur-3xl"
         />
         <Logo claro />
         <div className="relative max-w-md">
           <h1 className="text-4xl leading-tight font-semibold tracking-tight">{MARCA.lema}</h1>
-          <p className="mt-4 text-cola-200">
+          <p className="mt-4 text-marca-200">
             Do primeiro contato à proposta no WhatsApp do cliente: cote com as tabelas vigentes,
             ajuste o plano e acompanhe cada negociação no funil.
           </p>
         </div>
-        <p className="relative text-xs text-cola-300">{MARCA.nomeCompleto} · área do time comercial</p>
+        <p className="relative text-xs text-marca-300">{MARCA.nomeCompleto} · área do time comercial</p>
       </section>
 
       <section className="relative flex items-center justify-center p-6 sm:p-10">
         <BotaoDeTema className="absolute top-4 right-4" />
         <div className="w-full max-w-sm">
           <Logo className="lg:hidden" />
-          <h2 className="mt-8 text-2xl font-semibold tracking-tight text-cola-900 lg:mt-0">Entrar</h2>
+          <h2 className="mt-8 text-2xl font-semibold tracking-tight text-marca-900 lg:mt-0">Entrar</h2>
           <p className="mt-1 text-sm text-slate-600">Use o e-mail e a senha do seu cadastro.</p>
 
           <Formulario acao={entrar} className="mt-6 space-y-4">

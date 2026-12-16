@@ -103,8 +103,8 @@ export function Cotador({
   const ocupado = calculando || gerando;
 
   const opcoesAvancadas = (
-    <details className="rounded-lg border border-pessego-200 bg-pessego-50 px-3 py-2 text-sm">
-      <summary className="cursor-pointer font-medium text-cola-800">Data e base da cotação</summary>
+    <details className="rounded-lg border border-neutro-200 bg-neutro-50 px-3 py-2 text-sm">
+      <summary className="cursor-pointer font-medium text-marca-800">Data e base da cotação</summary>
       <div className="mt-3 space-y-3 pb-1">
         <Campo rotulo="Data da cotação" dica="Define a tabela vigente. O padrão é hoje.">
           <Entrada
@@ -114,7 +114,7 @@ export function Cotador({
           />
         </Campo>
         {ajustes.data !== hoje ? (
-          <button type="button" className="text-xs text-cola-600 underline" onClick={() => recomecar({ data: hoje })}>
+          <button type="button" className="text-xs text-marca-600 underline" onClick={() => recomecar({ data: hoje })}>
             Voltar para hoje ({dataBr(hoje)})
           </button>
         ) : null}
@@ -154,7 +154,7 @@ export function Cotador({
           <div className="flex gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
             <div>
-              <h2 className="font-semibold text-cola-900">Não dá para cotar ainda</h2>
+              <h2 className="font-semibold text-marca-900">Não dá para cotar ainda</h2>
               <p className="mt-1 text-sm text-slate-700">{resultado.mensagem}</p>
             </div>
           </div>
@@ -179,11 +179,11 @@ export function Cotador({
             <CircleSlash className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
             <div className="min-w-0">
               <Selo tom="ambar">Fora da tabela</Selo>
-              <h2 className="mt-2 text-lg font-semibold text-cola-900">{resultado.mensagem}</h2>
+              <h2 className="mt-2 text-lg font-semibold text-marca-900">{resultado.mensagem}</h2>
               <p className="mt-1 text-sm text-slate-700">{explicacaoDeFora(resultado)}</p>
             </div>
           </div>
-          <div className="mt-4 border-t border-pessego-200 pt-4">{origem}</div>
+          <div className="mt-4 border-t border-neutro-200 pt-4">{origem}</div>
           <div className="mt-5 flex flex-wrap gap-2">
             <Botao variante="destaque" onClick={gerar} disabled={ocupado}>
               {gerando ? "Gravando…" : "Gravar como fora da tabela"}
@@ -237,8 +237,8 @@ export function Cotador({
       <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
         <Cartao className="space-y-4 p-4 sm:p-5">
           <div>
-            <p className="text-sm font-medium text-cola-900">Cupom de desconto</p>
-            <div className="mt-2 grid grid-cols-4 gap-1 rounded-lg border border-pessego-300 bg-superficie p-1" role="group">
+            <p className="text-sm font-medium text-marca-900">Cupom de desconto</p>
+            <div className="mt-2 grid grid-cols-4 gap-1 rounded-lg border border-neutro-300 bg-superficie p-1" role="group">
               {CUPONS.map((cupom) => (
                 <button
                   key={cupom ?? "sem"}
@@ -248,8 +248,8 @@ export function Cotador({
                   className={cx(
                     "rounded-md py-1.5 text-sm font-medium transition-colors",
                     ajustes.cupom_pct === cupom
-                      ? "bg-cola-900 text-white"
-                      : "text-cola-700 hover:bg-pessego-100",
+                      ? "bg-marca-900 text-sobre-marca"
+                      : "text-marca-700 hover:bg-neutro-100",
                   )}
                 >
                   {cupom ? `${cupom}%` : "Sem"}
@@ -259,7 +259,7 @@ export function Cotador({
             <p className="mt-1.5 text-xs text-slate-500">Desconta só da mensalidade, em todos os planos.</p>
           </div>
 
-          <dl className="space-y-3 border-t border-pessego-200 pt-4 text-sm">
+          <dl className="space-y-3 border-t border-neutro-200 pt-4 text-sm">
             <Linha rotulo="Participação em evento" valor={reais(resultado.participacao.valor_centavos)}>
               {resultado.participacao.tipo === "percentual" && resultado.participacao.bps != null
                 ? `${percentualDeBps(resultado.participacao.bps)} do valor FIPE`
@@ -284,11 +284,11 @@ export function Cotador({
             </Linha>
           </dl>
 
-          <div className="border-t border-pessego-200 pt-4">
+          <div className="border-t border-neutro-200 pt-4">
             {escolhido ? (
               <p className="text-sm text-slate-700">
-                Plano escolhido: <strong className="text-cola-900">{escolhido.nome}</strong> ·{" "}
-                <strong className="text-cola-900">{reais(escolhido.mensalidade_final_centavos)}</strong>/mês
+                Plano escolhido: <strong className="text-marca-900">{escolhido.nome}</strong> ·{" "}
+                <strong className="text-marca-900">{reais(escolhido.mensalidade_final_centavos)}</strong>/mês
               </p>
             ) : (
               <p className="text-sm text-slate-600">
@@ -329,7 +329,7 @@ function Origem({ rotulo, valor }: { rotulo: string; valor: string | null }) {
   return (
     <div className="min-w-0">
       <dt className="text-slate-500">{rotulo}</dt>
-      <dd className="font-medium break-words text-cola-900">
+      <dd className="font-medium break-words text-marca-900">
         {valor ?? "—"}
       </dd>
     </div>
@@ -341,7 +341,7 @@ function Linha({ rotulo, valor, children }: { rotulo: string; valor: string; chi
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <dt className="text-slate-600">{rotulo}</dt>
-        <dd className="font-semibold text-cola-900 tabular-nums">{valor}</dd>
+        <dd className="font-semibold text-marca-900 tabular-nums">{valor}</dd>
       </div>
       {children ? <p className="mt-0.5 text-xs text-slate-500">{children}</p> : null}
     </div>
@@ -371,10 +371,10 @@ function CartaoDoPlano({
   const restantes = plano.servicos.slice(SERVICOS_VISIVEIS);
 
   return (
-    <Cartao className={cx("flex flex-col p-4 sm:p-5", escolhido && "border-cola-700 ring-2 ring-cola-700")}>
+    <Cartao className={cx("flex flex-col p-4 sm:p-5", escolhido && "border-marca-700 ring-2 ring-marca-700")}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold text-cola-900">{plano.nome}</h3>
+          <h3 className="text-lg font-semibold text-marca-900">{plano.nome}</h3>
           {plano.descricao ? <p className="text-sm text-slate-600">{plano.descricao}</p> : null}
         </div>
         {escolhido ? <Selo tom="azul">Escolhido</Selo> : null}
@@ -382,7 +382,7 @@ function CartaoDoPlano({
 
       <div className="mt-4">
         <p className="flex items-baseline gap-1">
-          <span className="font-display text-3xl font-semibold tracking-tight text-cola-900 tabular-nums">
+          <span className="font-display text-3xl font-semibold tracking-tight text-marca-900 tabular-nums">
             {reais(plano.mensalidade_final_centavos)}
           </span>
           <span className="text-sm text-slate-500">/mês</span>
@@ -412,7 +412,7 @@ function CartaoDoPlano({
 
       {plano.adicionais.length > 0 ? (
         <fieldset className="mt-5 min-w-0">
-          <legend className="text-sm font-medium text-cola-900">Adicionais</legend>
+          <legend className="text-sm font-medium text-marca-900">Adicionais</legend>
           <ul className="mt-2 space-y-1.5">
             {plano.adicionais.map((adicional) => {
               const conflitaCom = (conflitos[adicional.adicional] ?? []).filter((c) => marcados.includes(c));
@@ -422,7 +422,7 @@ function CartaoDoPlano({
                   <label
                     className={cx(
                       "flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm",
-                      adicional.marcado ? "border-cola-300 bg-cola-50" : "border-pessego-200 bg-superficie",
+                      adicional.marcado ? "border-marca-300 bg-marca-50" : "border-neutro-200 bg-superficie",
                       bloqueado && "cursor-not-allowed opacity-55",
                     )}
                     title={bloqueado ? "Não pode ir junto com outro adicional já marcado" : undefined}
@@ -430,7 +430,7 @@ function CartaoDoPlano({
                     <span className="flex min-w-0 items-center gap-2.5">
                       <input
                         type="checkbox"
-                        className="h-4 w-4 shrink-0 accent-cola-800"
+                        className="h-4 w-4 shrink-0 accent-marca-800"
                         checked={adicional.marcado}
                         disabled={bloqueado}
                         onChange={() => aoAlternarAdicional(adicional.adicional)}
@@ -461,8 +461,8 @@ function CartaoDoPlano({
         </Campo>
       </div>
 
-      <div className="mt-5 border-t border-pessego-200 pt-4">
-        <p className="text-sm font-medium text-cola-900">Serviços ({plano.qtd_servicos})</p>
+      <div className="mt-5 border-t border-neutro-200 pt-4">
+        <p className="text-sm font-medium text-marca-900">Serviços ({plano.qtd_servicos})</p>
         <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
           {visiveis.map((s) => (
             <ItemDeServico key={s.servico} texto={s.texto} />
@@ -470,7 +470,7 @@ function CartaoDoPlano({
         </ul>
         {restantes.length > 0 ? (
           <details className="mt-1.5 text-sm">
-            <summary className="cursor-pointer text-cola-600 hover:underline">
+            <summary className="cursor-pointer text-marca-600 hover:underline">
               e mais {restantes.length} serviços
             </summary>
             <ul className="mt-1.5 space-y-1.5 text-slate-700">

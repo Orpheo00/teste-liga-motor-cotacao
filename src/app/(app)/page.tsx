@@ -98,16 +98,16 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
 
       <Cartao className="mt-6 p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-cola-900">Funil</h2>
-          <Link href="/negociacoes" className="inline-flex items-center gap-1 text-sm text-cola-600 hover:underline">
+          <h2 className="text-base font-semibold text-marca-900">Funil</h2>
+          <Link href="/negociacoes" className="inline-flex items-center gap-1 text-sm text-marca-600 hover:underline">
             Abrir o funil <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
         <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
           {ETAPAS.map((e) => (
-            <li key={e.id} className="rounded-lg border border-pessego-200 px-3 py-2.5">
+            <li key={e.id} className="rounded-lg border border-neutro-200 px-3 py-2.5">
               <p className="text-xs text-slate-500">{e.nome}</p>
-              <p className="font-display text-2xl font-semibold text-cola-900 tabular-nums">{porEtapa(e.id)}</p>
+              <p className="font-display text-2xl font-semibold text-marca-900 tabular-nums">{porEtapa(e.id)}</p>
             </li>
           ))}
         </ol>
@@ -115,7 +115,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <section className="min-w-0">
-          <h2 className="mb-3 text-base font-semibold text-cola-900">Propostas vencendo</h2>
+          <h2 className="mb-3 text-base font-semibold text-marca-900">Propostas vencendo</h2>
           {vencendo.length === 0 ? (
             <Vazio titulo="Nenhuma proposta vencendo">As propostas das negociações abertas estão em dia.</Vazio>
           ) : (
@@ -123,9 +123,9 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
               {vencendo.map(({ n, c }) => (
                 <li key={n.id}>
                   <Link href={`/negociacoes/${n.id}`} className="block">
-                    <Cartao className="flex items-center justify-between gap-3 p-3 hover:border-cola-300">
+                    <Cartao className="flex items-center justify-between gap-3 p-3 hover:border-marca-300">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-cola-900">{n.cliente_nome}</p>
+                        <p className="truncate text-sm font-semibold text-marca-900">{n.cliente_nome}</p>
                         <p className="truncate text-xs text-slate-600">
                           nº {numeroCotacao(c!.numero)} · {descricaoDoVeiculo(n)}
                         </p>
@@ -142,10 +142,10 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
         </section>
 
         <section className="min-w-0">
-          <h2 className="mb-3 text-base font-semibold text-cola-900">Mexidas por último</h2>
+          <h2 className="mb-3 text-base font-semibold text-marca-900">Mexidas por último</h2>
           {lista.length === 0 ? (
             <Vazio titulo="Nenhuma negociação ainda">
-              <Link href="/negociacoes/nova" className="text-cola-600 underline">
+              <Link href="/negociacoes/nova" className="text-marca-600 underline">
                 Cadastre o primeiro cliente
               </Link>
             </Vazio>
@@ -157,9 +157,9 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
                 return (
                   <li key={n.id}>
                     <Link href={`/negociacoes/${n.id}`} className="block">
-                      <Cartao className="flex items-center justify-between gap-3 p-3 hover:border-cola-300">
+                      <Cartao className="flex items-center justify-between gap-3 p-3 hover:border-marca-300">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-cola-900">{n.cliente_nome}</p>
+                          <p className="truncate text-sm font-semibold text-marca-900">{n.cliente_nome}</p>
                           <p className="truncate text-xs text-slate-600">
                             {descricaoDoVeiculo(n)}
                             {c?.mensalidade_final_centavos != null
@@ -194,9 +194,9 @@ function Indicador({
 }) {
   return (
     <Link href={href} className="block">
-      <Cartao className="p-4 hover:border-cola-300 sm:p-5">
+      <Cartao className="p-4 hover:border-marca-300 sm:p-5">
         <p className="text-sm text-slate-600">{rotulo}</p>
-        <p className="mt-1 font-display text-4xl font-semibold tracking-tight text-cola-900 tabular-nums">{valor}</p>
+        <p className="mt-1 font-display text-4xl font-semibold tracking-tight text-marca-900 tabular-nums">{valor}</p>
         <p className="mt-1 text-xs text-slate-500">{detalhe}</p>
       </Cartao>
     </Link>

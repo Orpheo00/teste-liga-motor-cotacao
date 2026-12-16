@@ -66,8 +66,8 @@ export default async function Usuarios() {
                   <Entrada name="whatsapp" inputMode="tel" defaultValue={celularBr(u.whatsapp)} placeholder="(11) 99999-0000" />
                 </Campo>
               </div>
-              <label className="mt-3 flex items-center gap-2 text-sm text-cola-900">
-                <input type="checkbox" name="ativo" defaultChecked={u.ativo} className="accent-cola-800" />
+              <label className="mt-3 flex items-center gap-2 text-sm text-marca-900">
+                <input type="checkbox" name="ativo" defaultChecked={u.ativo} className="accent-marca-800" />
                 Pode entrar no sistema
               </label>
               <div className="mt-3">
@@ -75,8 +75,8 @@ export default async function Usuarios() {
               </div>
             </Formulario>
 
-            <details className="mt-4 border-t border-pessego-200 pt-3">
-              <summary className="cursor-pointer text-sm font-medium text-cola-800">Trocar a senha</summary>
+            <details className="mt-4 border-t border-neutro-200 pt-3">
+              <summary className="cursor-pointer text-sm font-medium text-marca-800">Trocar a senha</summary>
               <Formulario acao={trocarSenha.bind(null, u.id)} limparAoSalvar className="mt-3">
                 <div className="flex flex-wrap items-end gap-2">
                   <Campo rotulo="Nova senha" className="min-w-0 flex-1 basis-48">
@@ -92,7 +92,7 @@ export default async function Usuarios() {
         ))}
 
         <Cartao className="h-fit p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-cola-900">Novo usuário</h2>
+          <h2 className="text-base font-semibold text-marca-900">Novo usuário</h2>
           <Formulario acao={criarUsuario} limparAoSalvar className="mt-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo rotulo="Nome" className="sm:col-span-2">

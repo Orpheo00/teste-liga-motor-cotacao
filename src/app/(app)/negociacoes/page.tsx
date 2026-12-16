@@ -79,7 +79,7 @@ export default async function PaginaDoFunil() {
 
       {cartoes.length === 0 ? (
         <Vazio titulo="Nenhuma negociação ainda">
-          <Link href="/negociacoes/nova" className="text-cola-600 underline">
+          <Link href="/negociacoes/nova" className="text-marca-600 underline">
             Cadastre o primeiro cliente e gere uma cotação
           </Link>
         </Vazio>

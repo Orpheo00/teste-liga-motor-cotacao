@@ -33,7 +33,7 @@ export default async function Planos() {
             <Cartao key={p.id} className="flex flex-col p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="text-lg font-semibold text-cola-900">{p.nome}</h2>
+                  <h2 className="text-lg font-semibold text-marca-900">{p.nome}</h2>
                   <p className="text-sm text-slate-600">{p.descricao}</p>
                 </div>
                 <Selo tom="azul">{NOMES_DE_TIPO[p.tipo_veiculo as TipoVeiculo]}</Selo>
@@ -63,7 +63,7 @@ export default async function Planos() {
         })}
 
         <Cartao className="p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-cola-900">Novo plano</h2>
+          <h2 className="text-base font-semibold text-marca-900">Novo plano</h2>
           <Formulario acao={criarPlano} className="mt-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo rotulo="Nome" className="sm:col-span-2">

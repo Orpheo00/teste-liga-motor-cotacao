@@ -52,8 +52,8 @@ export function MoverEtapa({
                     ? "border-red-700 bg-red-700 text-white"
                     : e.id === "venda"
                       ? "border-emerald-700 bg-emerald-700 text-white"
-                      : "border-cola-900 bg-cola-900 text-white"
-                  : "border-pessego-300 bg-superficie text-cola-800 hover:bg-pessego-100 disabled:opacity-60",
+                      : "border-marca-900 bg-marca-900 text-sobre-marca"
+                  : "border-neutro-300 bg-superficie text-marca-800 hover:bg-neutro-100 disabled:opacity-60",
               )}
             >
               {e.nome}

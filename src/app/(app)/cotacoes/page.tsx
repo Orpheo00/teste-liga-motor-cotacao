@@ -110,7 +110,7 @@ export default async function HistoricoDeCotacoes({
           {/* Computador: tabela */}
           <Cartao className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-pessego-200 text-xs text-slate-500 uppercase">
+              <thead className="border-b border-neutro-200 text-xs text-slate-500 uppercase">
                 <tr>
                   <th className="px-4 py-3 font-medium">Nº</th>
                   <th className="px-4 py-3 font-medium">Cliente e veículo</th>
@@ -120,15 +120,15 @@ export default async function HistoricoDeCotacoes({
                   <th className="px-4 py-3 font-medium">Proposta</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-pessego-100">
+              <tbody className="divide-y divide-neutro-100">
                 {cotacoes.map((c) => (
                   <tr key={c.id} className="align-top">
-                    <td className="px-4 py-3 font-medium text-cola-900 tabular-nums">
+                    <td className="px-4 py-3 font-medium text-marca-900 tabular-nums">
                       {numeroCotacao(c.numero)}
                       <span className="block text-xs font-normal text-slate-500">{dataHoraBr(c.criada_em)}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <Link href={`/negociacoes/${c.negociacao_id}`} className="font-medium text-cola-900 hover:underline">
+                      <Link href={`/negociacoes/${c.negociacao_id}`} className="font-medium text-marca-900 hover:underline">
                         {c.retrato.cliente.nome}
                       </Link>
                       <span className="block text-xs text-slate-600">
@@ -142,7 +142,7 @@ export default async function HistoricoDeCotacoes({
                     <td className="px-4 py-3 text-slate-700">
                       {c.status === "fora_da_tabela" ? "—" : (c.plano_escolhido_nome ?? "A escolher")}
                     </td>
-                    <td className="px-4 py-3 text-right font-medium text-cola-900 tabular-nums">
+                    <td className="px-4 py-3 text-right font-medium text-marca-900 tabular-nums">
                       {c.mensalidade_final_centavos != null ? reais(c.mensalidade_final_centavos) : "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -154,7 +154,7 @@ export default async function HistoricoDeCotacoes({
                           href={`/p/${c.token}`}
                           target="_blank"
                           rel="noopener"
-                          className="inline-flex items-center gap-1 text-cola-600 hover:underline"
+                          className="inline-flex items-center gap-1 text-marca-600 hover:underline"
                         >
                           Abrir <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -175,7 +175,7 @@ export default async function HistoricoDeCotacoes({
                 <Cartao className="p-3">
                   <div className="flex items-start justify-between gap-2">
                     <Link href={`/negociacoes/${c.negociacao_id}`} className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-cola-900">{c.retrato.cliente.nome}</p>
+                      <p className="truncate text-sm font-semibold text-marca-900">{c.retrato.cliente.nome}</p>
                       <p className="text-xs text-slate-600">
                         nº {numeroCotacao(c.numero)} · {dataBr(c.data_cotacao)}
                       </p>
@@ -191,7 +191,7 @@ export default async function HistoricoDeCotacoes({
                         <span className="text-slate-700">
                           {c.plano_escolhido_nome ?? "Plano a escolher"}
                           {c.mensalidade_final_centavos != null ? (
-                            <strong className="ml-1 text-cola-900 tabular-nums">
+                            <strong className="ml-1 text-marca-900 tabular-nums">
                               {reais(c.mensalidade_final_centavos)}
                             </strong>
                           ) : null}
@@ -200,7 +200,7 @@ export default async function HistoricoDeCotacoes({
                           href={`/p/${c.token}`}
                           target="_blank"
                           rel="noopener"
-                          className="inline-flex items-center gap-1 text-cola-600"
+                          className="inline-flex items-center gap-1 text-marca-600"
                         >
                           Proposta <ExternalLink className="h-3.5 w-3.5" />
                         </a>

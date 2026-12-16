@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /*
- * Identidade do Motor Cotação na paleta "cherry cola":
- *   #2b010b  #540012  #8f001a  #d4193c  #ff6b7a  #ffe7ea
- * e, nos fundos do modo claro, na "peach sorbet":
- *   #7a2e1e  #c24d33  #ff7a59  #ffa98a  #ffd6c2  #fff4ef
- * Os tons intermediários são derivados dessas cores.
+ * Cores da Liga Proteção Patrimonial (as do site da associação):
+ *   laranja #ffaa00 · amarelo #ffc100 · marrom #614948 · escuro #1e1715
+ *   creme #faf1e5 · bege #f6e3c5 · texto #4c4c4c
+ * Modo claro com fundo branco; modo escuro com fundo preto.
  *
- * Três escalas: `cola` (texto e preenchimentos da marca), `cereja` (destaque) e
- * `pessego` (fundos e bordas neutros, em tom "peach sorbet" no modo claro e
- * preto no escuro). `superficie` é o fundo dos cartões e `casco` o das áreas
- * sempre escuras (menu, cabeçalho da proposta).
+ * Três escalas: `marca` (texto e preenchimentos: do creme ao escuro),
+ * `destaque` (o laranja das chamadas para ação) e `neutro` (fundos e bordas).
+ * `pagina` é o fundo da página, `superficie` o dos cartões, `casco` o das
+ * áreas sempre escuras (menu, cabeçalho da proposta), `tinta` o texto sempre
+ * escuro e `sobre-marca` o texto dos botões cheios.
  *
  * O modo escuro não muda classe nenhuma: ele troca o valor das variáveis lá
  * embaixo. Por isso texto, fundo e borda têm variáveis separadas onde o mesmo
- * tom faz papéis diferentes (ex.: `cola-900` é texto escuro e também o fundo
+ * tom faz papéis diferentes (ex.: `marca-900` é texto escuro e também o fundo
  * do botão principal).
  */
 @theme inline {
@@ -23,69 +23,74 @@
 }
 
 @theme static {
-  --color-cola-50: #fff3f5;
-  --color-cola-100: #ffe7ea;
-  --color-cola-200: #ffc9cf;
-  --color-cola-300: #ffa3ad;
-  --color-cola-400: #ff6b7a;
-  --color-cola-500: #d4193c;
-  --color-cola-600: #b30d2b;
-  --color-cola-700: #8f001a;
-  --color-cola-800: #540012;
-  --color-cola-900: #2b010b;
-  --color-cola-950: #1f0108;
+  --color-marca-50: #faf1e5;
+  --color-marca-100: #faf1e5;
+  --color-marca-200: #f6e3c5;
+  --color-marca-300: #d9c7a8;
+  --color-marca-400: #ffaa00;
+  --color-marca-500: #7d6260;
+  --color-marca-600: #614948;
+  --color-marca-700: #4f3b3a;
+  --color-marca-800: #3d2e2c;
+  --color-marca-900: #1e1715;
+  --color-marca-950: #1e1715;
 
-  --color-cereja-50: #fff0f2;
-  --color-cereja-100: #ffe1e5;
-  --color-cereja-200: #ffc2c9;
-  --color-cereja-300: #ff96a2;
-  --color-cereja-400: #ff6b7a;
-  --color-cereja-500: #d4193c;
-  --color-cereja-600: #b30d2b;
-  --color-cereja-700: #8f001a;
+  --color-destaque-50: #fff6e0;
+  --color-destaque-100: #fce8c0;
+  --color-destaque-200: #ffd98a;
+  --color-destaque-300: #ffc100;
+  --color-destaque-400: #ffaa00;
+  --color-destaque-500: #ffaa00;
+  --color-destaque-600: #f09a00;
+  --color-destaque-700: #6f4200;
 
-  --color-pessego-50: #fff4ef;
-  --color-pessego-100: #ffe7dc;
-  --color-pessego-200: #ffd6c2;
-  --color-pessego-300: #f9bea4;
+  --color-neutro-50: #fdf8f1;
+  --color-neutro-100: #faf1e5;
+  --color-neutro-200: #ecd9b8;
+  --color-neutro-300: #d4bd99;
 
+  --color-pagina: #ffffff;
   --color-superficie: #ffffff;
-  --color-casco: #2b010b;
+  --color-casco: #1e1715;
+  --color-tinta: #1e1715;
+  --color-sobre-marca: #ffffff;
 
-  /* Cinzas do texto puxados para o vinho, para não brigar com a paleta. */
-  --color-slate-400: #84696f;
-  --color-slate-500: #775c63;
-  --color-slate-600: #694e55;
-  --color-slate-700: #4d343b;
+  /* Cinzas do texto, a partir do cinza do site (#4c4c4c). */
+  --color-slate-400: #746c6a;
+  --color-slate-500: #6b6462;
+  --color-slate-600: #5a5553;
+  --color-slate-700: #4c4c4c;
 
   /* Papéis que mudam no modo escuro. No claro, repetem a escala. */
-  --text-color-cola-500: var(--color-cola-500);
-  --text-color-cola-600: var(--color-cola-600);
-  --text-color-cola-700: var(--color-cola-700);
-  --text-color-cola-800: var(--color-cola-800);
-  --text-color-cola-900: var(--color-cola-900);
-  --text-color-cola-950: var(--color-cola-950);
-  --background-color-cola-50: var(--color-cola-50);
-  --background-color-cola-100: var(--color-cola-100);
-  --background-color-cola-800: #730016;
-  --background-color-cola-900: var(--color-cola-800);
-  --background-color-cola-950: var(--color-cola-950);
-  --border-color-cola-100: var(--color-cola-100);
-  --border-color-cola-200: var(--color-cola-200);
-  --border-color-cola-300: var(--color-cola-300);
-  --border-color-cola-700: var(--color-cola-700);
-  --border-color-cola-800: var(--color-cola-800);
-  --border-color-cola-900: var(--color-cola-800);
-  --ring-color-cola-700: var(--color-cola-700);
-  --ring-color-cola-800: var(--color-cola-800);
-  --accent-color-cola-800: var(--color-cola-800);
+  --text-color-marca-500: var(--color-marca-500);
+  --text-color-marca-600: var(--color-marca-600);
+  --text-color-marca-700: var(--color-marca-700);
+  --text-color-marca-800: var(--color-marca-800);
+  --text-color-marca-900: var(--color-marca-900);
+  --text-color-marca-950: var(--color-marca-950);
+  --background-color-marca-50: var(--color-marca-50);
+  --background-color-marca-100: var(--color-marca-200);
+  --background-color-marca-800: var(--color-marca-700);
+  --background-color-marca-900: var(--color-marca-600);
+  --background-color-marca-950: var(--color-marca-950);
+  --border-color-marca-100: var(--color-marca-200);
+  --border-color-marca-200: var(--color-neutro-200);
+  --border-color-marca-300: var(--color-neutro-300);
+  --border-color-marca-700: var(--color-marca-600);
+  --border-color-marca-800: var(--color-marca-600);
+  --border-color-marca-900: var(--color-marca-600);
+  --ring-color-marca-700: var(--color-marca-600);
+  --ring-color-marca-800: var(--color-marca-600);
+  --accent-color-marca-800: var(--color-marca-600);
 
-  --text-color-cereja-600: var(--color-cereja-600);
-  --text-color-cereja-700: var(--color-cereja-700);
-  --background-color-cereja-50: var(--color-cereja-50);
-  --background-color-cereja-100: var(--color-cereja-100);
-  --background-color-cereja-600: var(--color-cereja-600);
-  --border-color-cereja-200: var(--color-cereja-200);
+  --text-color-destaque-500: var(--color-destaque-500);
+  --text-color-destaque-600: #8a5200;
+  --text-color-destaque-700: var(--color-destaque-700);
+  --background-color-destaque-50: var(--color-destaque-50);
+  --background-color-destaque-100: var(--color-destaque-100);
+  --background-color-destaque-500: var(--color-destaque-500);
+  --background-color-destaque-600: var(--color-destaque-600);
+  --border-color-destaque-200: var(--color-destaque-200);
 
   /* Estados (erro, sucesso, atenção): escalas padrão, com papéis separados. */
   --text-color-red-600: var(--color-red-600);
@@ -111,12 +116,13 @@
 
 html {
   color-scheme: light;
-  --cor-do-foco: #d4193c;
-  --cor-do-veu: rgb(31 1 8 / 0.6);
-  /* Barras de rolagem: trilho no tom claro da paleta, barra no tom escuro. */
-  --rolagem-trilho: #ffd6c2;
-  --rolagem-barra: #7a2e1e;
-  --rolagem-barra-ativa: #5c2015;
+  --cor-do-foco: #614948;
+  --cor-do-veu: rgb(30 23 21 / 0.6);
+  --cor-da-selecao: #ffc100;
+  /* Barras de rolagem: trilho no tom claro, barra no tom escuro. */
+  --rolagem-trilho: #faf1e5;
+  --rolagem-barra: #614948;
+  --rolagem-barra-ativa: #1e1715;
   scrollbar-color: var(--rolagem-barra) var(--rolagem-trilho);
 }
 
@@ -140,58 +146,61 @@ html {
 }
 
 /*
- * Modo escuro. Fica dentro de `screen` para a impressão (e o "salvar em PDF"
- * da proposta) sair sempre no claro.
+ * Modo escuro: fundo preto, detalhes no laranja e no marrom da marca. Fica
+ * dentro de `screen` para a impressão (e o "salvar em PDF" da proposta) sair
+ * sempre no claro.
  */
 @media screen {
   html[data-tema="escuro"] {
     color-scheme: dark;
-    --cor-do-foco: #ff6b7a;
+    --cor-do-foco: #ffaa00;
     --cor-do-veu: rgb(0 0 0 / 0.78);
-    --rolagem-trilho: #ffe7ea;
-    --rolagem-barra: #8f001a;
-    --rolagem-barra-ativa: #540012;
+    --cor-da-selecao: #614948;
+    --rolagem-trilho: #1e1715;
+    --rolagem-barra: #ffaa00;
+    --rolagem-barra-ativa: #ffc100;
 
-    --color-pessego-50: #000000;
-    --color-pessego-100: #1c1c1c;
-    --color-pessego-200: #3d0d18;
-    --color-pessego-300: #631626;
+    --color-neutro-50: #080707;
+    --color-neutro-100: #1e1715;
+    --color-neutro-200: #332824;
+    --color-neutro-300: #4a3b37;
 
-    --color-superficie: #0e0e0e;
-    --color-casco: #080808;
+    --color-pagina: #000000;
+    --color-superficie: #121010;
+    --color-casco: #0a0908;
 
-    --color-slate-400: #9a8a8d;
-    --color-slate-500: #b5a5a8;
-    --color-slate-600: #cfc1c4;
-    --color-slate-700: #e5dadc;
+    --color-slate-400: #9a9390;
+    --color-slate-500: #b4aeab;
+    --color-slate-600: #cdc8c5;
+    --color-slate-700: #e3dfdc;
 
-    --text-color-cola-500: #ff6b7a;
-    --text-color-cola-600: #ff8c98;
-    --text-color-cola-700: #ffc0c7;
-    --text-color-cola-800: #ffd5da;
-    --text-color-cola-900: #ffe7ea;
-    --text-color-cola-950: #ffe7ea;
-    --background-color-cola-50: #25070e;
-    --background-color-cola-100: #360a15;
-    --background-color-cola-800: #a80f2a;
-    --background-color-cola-900: #8f001a;
-    --background-color-cola-950: #0d0002;
-    --border-color-cola-100: #5a0f1e;
-    --border-color-cola-200: #6e1a2a;
-    --border-color-cola-300: #a32a3f;
-    --border-color-cola-700: #ff6b7a;
-    --border-color-cola-800: #ff6b7a;
-    --border-color-cola-900: #8f001a;
-    --ring-color-cola-700: #ff6b7a;
-    --ring-color-cola-800: #ff6b7a;
-    --accent-color-cola-800: #ff6b7a;
+    --text-color-marca-500: #ffaa00;
+    --text-color-marca-600: #ffaa00;
+    --text-color-marca-700: #e6d2b3;
+    --text-color-marca-800: #f6e3c5;
+    --text-color-marca-900: #faf1e5;
+    --text-color-marca-950: #faf1e5;
+    --background-color-marca-50: #1c1512;
+    --background-color-marca-100: #2a201c;
+    --background-color-marca-800: #846664;
+    --background-color-marca-900: #6f5452;
+    --background-color-marca-950: #000000;
+    --border-color-marca-100: #2a201c;
+    --border-color-marca-200: #3d302d;
+    --border-color-marca-300: #5c4744;
+    --border-color-marca-700: #ffaa00;
+    --border-color-marca-800: #ffaa00;
+    --border-color-marca-900: #ffaa00;
+    --ring-color-marca-700: #ffaa00;
+    --ring-color-marca-800: #ffaa00;
+    --accent-color-marca-800: #ffaa00;
 
-    --text-color-cereja-600: #ff6b7a;
-    --text-color-cereja-700: #ff8c98;
-    --background-color-cereja-50: #25070e;
-    --background-color-cereja-100: #360a15;
-    --background-color-cereja-600: #e2334f;
-    --border-color-cereja-200: #7a1c2e;
+    --text-color-destaque-600: #ffaa00;
+    --text-color-destaque-700: #ffc100;
+    --background-color-destaque-50: #1f1708;
+    --background-color-destaque-100: #2e2209;
+    --background-color-destaque-600: #ffc100;
+    --border-color-destaque-200: #5c450f;
 
     --text-color-red-600: #ff8a8a;
     --text-color-red-700: #ff9d9d;
@@ -216,8 +225,8 @@ html {
 }
 
 body {
-  background: var(--color-pessego-50);
-  color: var(--text-color-cola-950);
+  background: var(--color-pagina);
+  color: var(--text-color-marca-950);
   font-family: var(--font-sans);
 }
 
@@ -237,6 +246,11 @@ h3 {
 html[data-tema="escuro"] .so-no-claro,
 html:not([data-tema="escuro"]) .so-no-escuro {
   display: none;
+}
+
+/* Texto selecionado com o mouse. */
+::selection {
+  background: var(--cor-da-selecao);
 }
 
 dialog::backdrop {

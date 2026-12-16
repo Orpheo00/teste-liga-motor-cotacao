@@ -7,12 +7,12 @@ import { cx } from "@/lib/formatos";
 
 const ESTILOS = {
   /** Linha do menu lateral (fundo sempre escuro). */
-  menu: "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-cola-100 hover:bg-white/5 hover:text-white",
+  menu: "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-marca-100 hover:bg-white/5 hover:text-white",
   /** Botão redondo sobre fundo escuro (cabeçalho da proposta, barra do celular). */
   sobreEscuro: "inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/10",
   /** Botão redondo sobre o fundo da página. */
   solto:
-    "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-pessego-300 bg-superficie text-cola-800 hover:bg-pessego-100",
+    "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutro-300 bg-superficie text-marca-800 hover:bg-neutro-100",
 } as const;
 
 /**
@@ -34,7 +34,7 @@ export function BotaoDeTema({ estilo = "solto", className }: { estilo?: keyof ty
   }
 
   const comTexto = estilo === "menu";
-  const corDoIcone = comTexto ? "h-4 w-4 text-cola-300" : "h-4 w-4";
+  const corDoIcone = comTexto ? "h-4 w-4 text-marca-300" : "h-4 w-4";
 
   return (
     <button

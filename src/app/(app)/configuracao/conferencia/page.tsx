@@ -93,7 +93,7 @@ export default async function Conferencia() {
                     ) : (
                       <CircleX className="h-5 w-5 shrink-0 text-red-600" aria-hidden />
                     )}
-                    <p className="min-w-0 flex-1 basis-64 font-medium text-cola-900">
+                    <p className="min-w-0 flex-1 basis-64 font-medium text-marca-900">
                       {caso.id} — {caso.titulo}
                     </p>
                     <span className="flex flex-wrap gap-1">
@@ -116,7 +116,7 @@ export default async function Conferencia() {
                         </thead>
                         <tbody>
                           {diferencas.map((d) => (
-                            <tr key={d.campo} className="border-t border-pessego-200 align-top">
+                            <tr key={d.campo} className="border-t border-neutro-200 align-top">
                               <td className="py-1.5 pr-3 font-mono text-xs">{d.campo}</td>
                               <td className="py-1.5 pr-3 font-mono text-xs break-all text-emerald-800">{mostrar(d.esperado)}</td>
                               <td className="py-1.5 font-mono text-xs break-all text-red-700">{mostrar(d.obtido)}</td>
@@ -128,12 +128,12 @@ export default async function Conferencia() {
                   ) : null}
 
                   <details className="mt-2">
-                    <summary className="cursor-pointer text-sm text-cola-700">Ver entrada e resultado</summary>
+                    <summary className="cursor-pointer text-sm text-marca-700">Ver entrada e resultado</summary>
                     <div className="mt-2 grid gap-3 lg:grid-cols-2">
-                      <pre className="max-h-80 overflow-auto rounded-lg border border-pessego-200 bg-pessego-50 p-3 text-xs">
+                      <pre className="max-h-80 overflow-auto rounded-lg border border-neutro-200 bg-neutro-50 p-3 text-xs">
                         {JSON.stringify(caso.entrada, null, 2)}
                       </pre>
-                      <pre className="max-h-80 overflow-auto rounded-lg border border-pessego-200 bg-pessego-50 p-3 text-xs">
+                      <pre className="max-h-80 overflow-auto rounded-lg border border-neutro-200 bg-neutro-50 p-3 text-xs">
                         {JSON.stringify(resultado, null, 2)}
                       </pre>
                     </div>
@@ -146,7 +146,7 @@ export default async function Conferencia() {
       )}
 
       <Cartao className="mt-6 p-4 sm:p-5">
-        <h2 className="text-base font-semibold text-cola-900">Testar outra entrada</h2>
+        <h2 className="text-base font-semibold text-marca-900">Testar outra entrada</h2>
         <p className="mb-4 text-sm text-slate-600">
           Cole a entrada de qualquer caso, no mesmo formato do dados.json. O cálculo é o mesmo da tela de cotação.
         </p>

@@ -12,10 +12,10 @@ const BASE_BOTAO =
   "disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap";
 
 const VARIANTES: Record<Variante, string> = {
-  primario: "bg-cola-900 text-white hover:bg-cola-800",
-  destaque: "bg-cereja-500 text-white hover:bg-cereja-600",
-  secundario: "border border-pessego-300 bg-superficie text-cola-900 hover:bg-pessego-100",
-  fantasma: "text-cola-700 hover:bg-pessego-100",
+  primario: "bg-marca-900 text-sobre-marca hover:bg-marca-800",
+  destaque: "bg-destaque-500 text-tinta hover:bg-destaque-600",
+  secundario: "border border-neutro-300 bg-superficie text-marca-900 hover:bg-neutro-100",
+  fantasma: "text-marca-700 hover:bg-neutro-100",
   perigo: "border border-red-200 bg-superficie text-red-700 hover:bg-red-50",
 };
 
@@ -48,8 +48,8 @@ export function LinkBotao({
 }
 
 export const CLASSES_ENTRADA =
-  "block h-10 w-full rounded-lg border border-pessego-300 bg-superficie px-3 text-sm text-cola-950 " +
-  "placeholder:text-slate-400 disabled:bg-pessego-100 disabled:text-slate-500";
+  "block h-10 w-full rounded-lg border border-neutro-300 bg-superficie px-3 text-sm text-marca-950 " +
+  "placeholder:text-slate-400 disabled:bg-neutro-100 disabled:text-slate-500";
 
 export function Entrada({ className, ...props }: ComponentProps<"input">) {
   return <input className={cx(CLASSES_ENTRADA, className)} {...props} />;
@@ -76,7 +76,7 @@ export function Campo({
 }) {
   return (
     <label className={cx("block", className)}>
-      <span className="mb-1.5 block text-sm font-medium text-cola-900">{rotulo}</span>
+      <span className="mb-1.5 block text-sm font-medium text-marca-900">{rotulo}</span>
       {children}
       {dica ? <span className="mt-1 block text-xs text-slate-500">{dica}</span> : null}
     </label>
@@ -85,14 +85,14 @@ export function Campo({
 
 export function Cartao({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cx("rounded-xl border border-pessego-200 bg-superficie shadow-sm", className)} {...props} />
+    <div className={cx("rounded-xl border border-neutro-200 bg-superficie shadow-sm", className)} {...props} />
   );
 }
 
 type Tom = "neutro" | "azul" | "ambar" | "verde" | "vermelho";
 const TONS: Record<Tom, string> = {
-  neutro: "bg-pessego-100 text-slate-700",
-  azul: "bg-cola-100 text-cola-800",
+  neutro: "bg-neutro-100 text-slate-700",
+  azul: "bg-marca-100 text-marca-800",
   ambar: "bg-amber-100 text-amber-700",
   verde: "bg-emerald-100 text-emerald-800",
   vermelho: "bg-red-100 text-red-800",
@@ -121,7 +121,7 @@ export function Aviso({
   children: ReactNode;
 }) {
   const cores = {
-    info: "border-cola-200 bg-cola-50 text-cola-900",
+    info: "border-marca-200 bg-marca-50 text-marca-900",
     erro: "border-red-200 bg-red-50 text-red-800",
     ok: "border-emerald-200 bg-emerald-50 text-emerald-800",
     atencao: "border-amber-200 bg-amber-50 text-amber-700",
@@ -145,7 +145,7 @@ export function CabecalhoDaPagina({
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-cola-900">{titulo}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-marca-900">{titulo}</h1>
         {descricao ? <p className="mt-1 text-sm text-slate-600">{descricao}</p> : null}
       </div>
       {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}
@@ -155,8 +155,8 @@ export function CabecalhoDaPagina({
 
 export function Vazio({ titulo, children }: { titulo: string; children?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-pessego-300 bg-superficie/60 px-6 py-10 text-center">
-      <p className="font-medium text-cola-900">{titulo}</p>
+    <div className="rounded-xl border border-dashed border-neutro-300 bg-superficie/60 px-6 py-10 text-center">
+      <p className="font-medium text-marca-900">{titulo}</p>
       {children ? <div className="mt-2 text-sm text-slate-600">{children}</div> : null}
     </div>
   );

@@ -31,7 +31,7 @@ export default async function CotarNegociacao({ params }: { params: Promise<{ id
 
       <Cartao className="mb-4 flex flex-wrap items-center justify-between gap-3 p-4">
         <div className="min-w-0">
-          <p className="truncate font-semibold text-cola-900">{descricaoDoVeiculo(negociacao)}</p>
+          <p className="truncate font-semibold text-marca-900">{descricaoDoVeiculo(negociacao)}</p>
           <p className="mt-0.5 text-sm text-slate-600">
             {NOMES_DE_TIPO[negociacao.veiculo_tipo]} · FIPE {reais(Number(negociacao.valor_fipe_centavos))} ·{" "}
             {negociacao.uf ? `circula em ${nomeDaUf(negociacao.uf)}` : "estado não informado"}

@@ -92,9 +92,9 @@ function BuscaFipe({ tipo, aoEscolher }: { tipo: TipoVeiculo; aoEscolher: (v: Ve
   const modelosFiltrados = termo ? modelos.filter((m) => m.nome.toLowerCase().includes(termo)) : modelos;
 
   return (
-    <div className="rounded-lg border border-cola-100 bg-cola-50/60 p-3 sm:p-4">
-      <p className="flex items-center gap-2 text-sm font-medium text-cola-900">
-        <Search className="h-4 w-4 text-cola-500" />
+    <div className="rounded-lg border border-marca-100 bg-marca-50/60 p-3 sm:p-4">
+      <p className="flex items-center gap-2 text-sm font-medium text-marca-900">
+        <Search className="h-4 w-4 text-marca-500" />
         Buscar na tabela FIPE
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -220,7 +220,7 @@ export function FormularioNegociacao({
       <input type="hidden" name="fipe_referencia" value={fipe.referencia} />
 
       <Cartao className="p-4 sm:p-6">
-        <h2 className="text-base font-semibold text-cola-900">1. Cliente</h2>
+        <h2 className="text-base font-semibold text-marca-900">1. Cliente</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Campo rotulo="Nome" className="sm:col-span-2">
             <Entrada name="cliente_nome" defaultValue={inicial?.cliente_nome ?? ""} required autoComplete="off" />
@@ -244,9 +244,9 @@ export function FormularioNegociacao({
       </Cartao>
 
       <Cartao className="p-4 sm:p-6">
-        <h2 className="text-base font-semibold text-cola-900">2. Veículo</h2>
+        <h2 className="text-base font-semibold text-marca-900">2. Veículo</h2>
 
-        <div className="mt-4 inline-flex rounded-lg border border-pessego-300 bg-superficie p-1" role="group" aria-label="Tipo do veículo">
+        <div className="mt-4 inline-flex rounded-lg border border-neutro-300 bg-superficie p-1" role="group" aria-label="Tipo do veículo">
           {(Object.keys(NOMES_DE_TIPO) as TipoVeiculo[]).map((t) => (
             <button
               key={t}
@@ -255,7 +255,7 @@ export function FormularioNegociacao({
               aria-pressed={tipo === t}
               className={cx(
                 "rounded-md px-4 py-1.5 text-sm font-medium transition-colors",
-                tipo === t ? "bg-cola-900 text-white" : "text-cola-700 hover:bg-pessego-100",
+                tipo === t ? "bg-marca-900 text-sobre-marca" : "text-marca-700 hover:bg-neutro-100",
               )}
             >
               {NOMES_DE_TIPO[t]}

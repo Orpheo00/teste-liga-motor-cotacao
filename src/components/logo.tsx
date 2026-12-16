@@ -17,12 +17,12 @@ export function Simbolo({ className }: { className?: string }) {
 export function Logo({ claro = false, className }: { claro?: boolean; className?: string }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)}>
-      <Simbolo className={cx("h-8 w-auto shrink-0", claro ? "text-cereja-400" : "text-cereja-500")} />
+      <Simbolo className={cx("h-8 w-auto shrink-0", claro ? "text-destaque-400" : "text-destaque-500")} />
       <span className="leading-none">
         <span
           className={cx(
             "block font-display text-lg font-semibold tracking-tight",
-            claro ? "text-white" : "text-cola-900",
+            claro ? "text-white" : "text-marca-900",
           )}
         >
           {MARCA.nome}
@@ -30,7 +30,7 @@ export function Logo({ claro = false, className }: { claro?: boolean; className?
         <span
           className={cx(
             "mt-0.5 block text-[10px] font-medium tracking-[0.14em] uppercase",
-            claro ? "text-cereja-300" : "text-cereja-700",
+            claro ? "text-destaque-300" : "text-destaque-700",
           )}
         >
           Proteção veicular

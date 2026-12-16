@@ -89,7 +89,7 @@ export default async function DetalheDaNegociacao({
               <CircleSlash className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
             )}
             <div className="min-w-0 flex-1">
-              <h2 className="font-semibold text-cola-900">
+              <h2 className="font-semibold text-marca-900">
                 Cotação nº {numeroCotacao(nova.numero)} {nova.status === "ok" ? "gerada" : "gravada como fora da tabela"}
               </h2>
               {nova.status === "ok" ? (
@@ -126,7 +126,7 @@ export default async function DetalheDaNegociacao({
         <div className="min-w-0 space-y-6">
           <Cartao className="p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-cola-900">Etapa no funil</h2>
+              <h2 className="text-base font-semibold text-marca-900">Etapa no funil</h2>
               <Selo tom={etapa.tom}>{etapa.nome}</Selo>
             </div>
             <p className="mt-1 text-sm text-slate-600">{etapa.dica}. Clique numa etapa para mover.</p>
@@ -146,10 +146,10 @@ export default async function DetalheDaNegociacao({
           </Cartao>
 
           <section>
-            <h2 className="mb-3 text-base font-semibold text-cola-900">Cotações ({cotacoes.length})</h2>
+            <h2 className="mb-3 text-base font-semibold text-marca-900">Cotações ({cotacoes.length})</h2>
             {cotacoes.length === 0 ? (
               <Vazio titulo="Nenhuma cotação ainda">
-                <Link href={`/negociacoes/${id}/cotar`} className="text-cola-600 underline">
+                <Link href={`/negociacoes/${id}/cotar`} className="text-marca-600 underline">
                   Ver os planos e gerar a primeira cotação
                 </Link>
               </Vazio>
@@ -162,7 +162,7 @@ export default async function DetalheDaNegociacao({
                     <li key={c.id}>
                       <Cartao className="p-4 sm:p-5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-semibold text-cola-900">
+                          <p className="font-semibold text-marca-900">
                             Cotação nº {numeroCotacao(c.numero)}
                             {c === ultima ? <span className="ml-2 text-xs font-normal text-slate-500">mais recente</span> : null}
                           </p>
@@ -192,15 +192,15 @@ export default async function DetalheDaNegociacao({
                                   key={p.plano}
                                   className={
                                     p.selecionado
-                                      ? "rounded-lg border border-cola-300 bg-cola-50 px-3 py-2"
-                                      : "rounded-lg border border-pessego-200 px-3 py-2"
+                                      ? "rounded-lg border border-marca-300 bg-marca-50 px-3 py-2"
+                                      : "rounded-lg border border-neutro-200 px-3 py-2"
                                   }
                                 >
                                   <p className="flex items-center justify-between gap-2 text-sm">
-                                    <span className="font-medium text-cola-900">{p.nome}</span>
+                                    <span className="font-medium text-marca-900">{p.nome}</span>
                                     {p.selecionado ? <Selo tom="azul">Escolhido</Selo> : null}
                                   </p>
-                                  <p className="mt-0.5 text-lg font-semibold text-cola-900 tabular-nums">
+                                  <p className="mt-0.5 text-lg font-semibold text-marca-900 tabular-nums">
                                     {reais(p.mensalidade_final_centavos)}
                                     <span className="text-xs font-normal text-slate-500">/mês</span>
                                   </p>
@@ -221,7 +221,7 @@ export default async function DetalheDaNegociacao({
                                 : " (fixa)"}
                               {r.cobra_rastreador ? " · exige rastreador" : ""}
                             </p>
-                            <div className="mt-4 border-t border-pessego-200 pt-3">
+                            <div className="mt-4 border-t border-neutro-200 pt-3">
                               <AcoesDaProposta
                                 cotacaoId={c.id}
                                 token={c.token}
@@ -246,8 +246,8 @@ export default async function DetalheDaNegociacao({
 
         <aside className="space-y-6">
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-cola-900">Cliente</h2>
-            <p className="mt-2 font-medium text-cola-900">{negociacao.cliente_nome}</p>
+            <h2 className="text-base font-semibold text-marca-900">Cliente</h2>
+            <p className="mt-2 font-medium text-marca-900">{negociacao.cliente_nome}</p>
             <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
               <li>
                 {whatsappDoCliente ? (
@@ -255,7 +255,7 @@ export default async function DetalheDaNegociacao({
                     href={whatsappDoCliente}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-cola-700 hover:underline"
+                    className="inline-flex items-center gap-2 text-marca-700 hover:underline"
                   >
                     <MessageCircle className="h-4 w-4" /> {celularBr(negociacao.cliente_celular)}
                   </a>
@@ -267,7 +267,7 @@ export default async function DetalheDaNegociacao({
                 <li>
                   <a
                     href={`mailto:${negociacao.cliente_email}`}
-                    className="inline-flex items-center gap-2 break-all text-cola-700 hover:underline"
+                    className="inline-flex items-center gap-2 break-all text-marca-700 hover:underline"
                   >
                     <Mail className="h-4 w-4 shrink-0" /> {negociacao.cliente_email}
                   </a>
@@ -277,7 +277,7 @@ export default async function DetalheDaNegociacao({
           </Cartao>
 
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-cola-900">Veículo</h2>
+            <h2 className="text-base font-semibold text-marca-900">Veículo</h2>
             <dl className="mt-2 space-y-2 text-sm">
               <Dado rotulo="Modelo" valor={`${negociacao.veiculo_marca} ${negociacao.veiculo_modelo}`} />
               <Dado rotulo="Tipo" valor={NOMES_DE_TIPO[negociacao.veiculo_tipo]} />
@@ -289,7 +289,7 @@ export default async function DetalheDaNegociacao({
           </Cartao>
 
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-cola-900">Responsável</h2>
+            <h2 className="text-base font-semibold text-marca-900">Responsável</h2>
             <dl className="mt-2 space-y-2 text-sm">
               <Dado rotulo="Vendedor" valor={vendedor?.nome ?? sessao.perfil.nome} />
               <Dado rotulo="Base" valor={base?.nome ?? negociacao.base_id} />
@@ -298,15 +298,15 @@ export default async function DetalheDaNegociacao({
           </Cartao>
 
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-cola-900">Histórico</h2>
+            <h2 className="text-base font-semibold text-marca-900">Histórico</h2>
             {eventos.length === 0 ? (
               <p className="mt-2 text-sm text-slate-600">Sem registros.</p>
             ) : (
-              <ol className="mt-3 space-y-3 border-l border-pessego-300 pl-4">
+              <ol className="mt-3 space-y-3 border-l border-neutro-300 pl-4">
                 {eventos.map((e) => (
                   <li key={e.id} className="relative text-sm">
-                    <span className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full bg-cola-400 ring-2 ring-superficie" />
-                    <p className="text-cola-900">{e.descricao}</p>
+                    <span className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full bg-marca-400 ring-2 ring-superficie" />
+                    <p className="text-marca-900">{e.descricao}</p>
                     <p className="text-xs text-slate-500">{dataHoraBr(e.criado_em)}</p>
                   </li>
                 ))}
@@ -323,7 +323,7 @@ function Dado({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex justify-between gap-3">
       <dt className="shrink-0 text-slate-500">{rotulo}</dt>
-      <dd className="text-right font-medium text-cola-900">{valor}</dd>
+      <dd className="text-right font-medium text-marca-900">{valor}</dd>
     </div>
   );
 }

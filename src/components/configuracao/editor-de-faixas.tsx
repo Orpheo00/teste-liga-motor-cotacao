@@ -174,14 +174,14 @@ export function EditorDeFaixas({
       </p>
 
       {linhas.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-pessego-300 px-3 py-6 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-neutro-300 px-3 py-6 text-center text-sm text-slate-500">
           Nenhuma faixa nesta categoria: veículos dela saem como &quot;sem faixa de preço&quot; nesta tabela.
         </p>
       ) : (
-        <div className="relative overflow-x-auto rounded-lg border border-pessego-200">
+        <div className="relative overflow-x-auto rounded-lg border border-neutro-200">
           <table className="w-full min-w-max border-collapse text-sm">
             <thead>
-              <tr className="bg-pessego-50 text-left text-xs font-medium text-slate-600">
+              <tr className="bg-neutro-50 text-left text-xs font-medium text-slate-600">
                 <th className="px-1.5 py-2">FIPE de</th>
                 <th className="px-1.5 py-2">FIPE até</th>
                 <th className="px-1.5 py-2">Adesão própria</th>
@@ -199,7 +199,7 @@ export function EditorDeFaixas({
             </thead>
             <tbody>
               {linhas.map((l, i) => (
-                <tr key={l.chave} className="border-t border-pessego-200 align-top">
+                <tr key={l.chave} className="border-t border-neutro-200 align-top">
                   <td className="px-1.5 py-1.5">
                     <CampoDinheiro className="w-[8.5rem]" valor={l.de} aoMudar={(v) => mudar(l.chave, { de: v })} />
                   </td>
@@ -254,7 +254,7 @@ export function EditorDeFaixas({
                       checked={l.rastreador}
                       aria-label={`Cobra rastreador na linha ${i + 1}`}
                       onChange={(e) => mudar(l.chave, { rastreador: e.target.checked })}
-                      className="mt-3 h-4 w-4 accent-cola-800"
+                      className="mt-3 h-4 w-4 accent-marca-800"
                     />
                   </td>
                   {planos.map((p) => (

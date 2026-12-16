@@ -9,7 +9,7 @@ export default function PaginaNaoEncontrada() {
     <main className="flex min-h-dvh flex-col items-center justify-center gap-6 p-6 text-center">
       <Logo />
       <div>
-        <h1 className="text-xl font-semibold text-cola-900">Página não encontrada</h1>
+        <h1 className="text-xl font-semibold text-marca-900">Página não encontrada</h1>
         <p className="mt-2 max-w-sm text-sm text-slate-600">Confira se o endereço está completo.</p>
       </div>
       <LinkBotao href="/">Voltar ao início</LinkBotao>

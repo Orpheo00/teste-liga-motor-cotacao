@@ -110,8 +110,8 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
             className={cx(
               "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium",
               aba === e.id
-                ? "border-cola-900 bg-cola-900 text-white"
-                : "border-pessego-300 bg-superficie text-cola-800",
+                ? "border-marca-900 bg-marca-900 text-sobre-marca"
+                : "border-neutro-300 bg-superficie text-marca-800",
             )}
           >
             {e.nome} <span className="opacity-70">{daEtapa(e.id).length}</span>
@@ -133,13 +133,13 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
               onDragLeave={() => setSobre((s) => (s === etapa.id ? null : s))}
               onDrop={(e) => soltar(e, etapa.id)}
               className={cx(
-                "min-h-40 rounded-xl border bg-pessego-100/70 p-2 transition-colors",
-                sobre === etapa.id ? "border-cereja-500 bg-cereja-50" : "border-pessego-200",
+                "min-h-40 rounded-xl border bg-neutro-100/70 p-2 transition-colors",
+                sobre === etapa.id ? "border-destaque-500 bg-destaque-50" : "border-neutro-200",
                 aba === etapa.id ? "block" : "hidden lg:block",
               )}
             >
               <header className="flex items-center justify-between px-2 py-1.5">
-                <h2 className="text-sm font-semibold text-cola-900">{etapa.nome}</h2>
+                <h2 className="text-sm font-semibold text-marca-900">{etapa.nome}</h2>
                 <Selo tom={etapa.tom}>{cartoesDaEtapa.length}</Selo>
               </header>
               <ul className="space-y-2">
@@ -151,10 +151,10 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                       e.dataTransfer.setData("text/plain", c.id);
                       e.dataTransfer.effectAllowed = "move";
                     }}
-                    className="cursor-grab rounded-lg border border-pessego-200 bg-superficie p-3 shadow-sm active:cursor-grabbing"
+                    className="cursor-grab rounded-lg border border-neutro-200 bg-superficie p-3 shadow-sm active:cursor-grabbing"
                   >
                     <Link href={`/negociacoes/${c.id}`} className="block hover:underline">
-                      <p className="truncate text-sm font-semibold text-cola-900">{c.cliente}</p>
+                      <p className="truncate text-sm font-semibold text-marca-900">{c.cliente}</p>
                     </Link>
                     <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">{c.veiculo}</p>
                     {c.cotacao ? (
@@ -163,7 +163,7 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                           <span className="text-amber-700">Fora da tabela</span>
                         ) : c.cotacao.mensalidadeCentavos != null ? (
                           <>
-                            <strong className="text-cola-900 tabular-nums">{reais(c.cotacao.mensalidadeCentavos)}</strong>
+                            <strong className="text-marca-900 tabular-nums">{reais(c.cotacao.mensalidadeCentavos)}</strong>
                             /mês · {c.cotacao.plano}
                           </>
                         ) : (
@@ -177,7 +177,7 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                     {c.etapa === "perdida" && c.motivoPerda ? (
                       <p className="mt-1 line-clamp-2 text-xs text-red-700">{c.motivoPerda}</p>
                     ) : null}
-                    <div className="mt-2 space-y-1.5 border-t border-pessego-100 pt-2">
+                    <div className="mt-2 space-y-1.5 border-t border-neutro-100 pt-2">
                       <span className="block truncate text-[11px] leading-tight text-slate-400">
                         {mostrarVendedor && c.vendedor ? `${c.vendedor} · ` : ""}
                         {dataBr(c.atualizadoEm)}
@@ -186,7 +186,7 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                         aria-label={`Mover ${c.cliente} para outra etapa`}
                         value={c.etapa}
                         onChange={(e) => mover(c, e.target.value as Etapa)}
-                        className="h-7 w-full rounded-md border border-pessego-300 bg-superficie px-1.5 text-xs text-cola-800"
+                        className="h-7 w-full rounded-md border border-neutro-300 bg-superficie px-1.5 text-xs text-marca-800"
                       >
                         {ETAPAS.map((e) => (
                           <option key={e.id} value={e.id}>

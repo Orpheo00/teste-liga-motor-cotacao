@@ -92,7 +92,7 @@ function Navegacao({ admin, aoNavegar }: { admin: boolean; aoNavegar?: () => voi
         const escondidos = recolhe ? grupo.itens.slice(grupo.aVista) : [];
         const aberto = escolha[chave] ?? escondidos.some(ativo);
         const itens = recolhe && !aberto ? grupo.itens.slice(0, grupo.aVista) : grupo.itens;
-        const classeDoTitulo = "text-[11px] font-semibold tracking-[0.12em] text-cola-300 uppercase";
+        const classeDoTitulo = "text-[11px] font-semibold tracking-[0.12em] text-marca-300 uppercase";
 
         return (
           <div key={chave}>
@@ -127,10 +127,10 @@ function Navegacao({ admin, aoNavegar }: { admin: boolean; aoNavegar?: () => voi
                         "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
                         aceso
                           ? "bg-white/10 font-medium text-white ring-1 ring-white/10"
-                          : "text-cola-100 hover:bg-white/5 hover:text-white",
+                          : "text-marca-100 hover:bg-white/5 hover:text-white",
                       )}
                     >
-                      <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-cereja-400" : "text-cola-300")} />
+                      <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-destaque-400" : "text-marca-300")} />
                       {item.rotulo}
                     </Link>
                   </li>
@@ -159,7 +159,7 @@ export function Estrutura({
     <div className="border-t border-white/10 p-3">
       <div className="px-3 pb-2">
         <p className="truncate text-sm font-medium text-white">{usuario.nome}</p>
-        <p className="truncate text-xs text-cola-300">
+        <p className="truncate text-xs text-marca-300">
           {usuario.papel}
           {usuario.base ? ` · ${usuario.base}` : ""}
         </p>
@@ -168,9 +168,9 @@ export function Estrutura({
       <form action={sair}>
         <button
           type="submit"
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-cola-100 hover:bg-white/5 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-marca-100 hover:bg-white/5 hover:text-white"
         >
-          <LogOut className="h-4 w-4 text-cola-300" />
+          <LogOut className="h-4 w-4 text-marca-300" />
           Sair
         </button>
       </form>
@@ -213,7 +213,7 @@ export function Estrutura({
           <button
             type="button"
             aria-label="Fechar menu"
-            className="absolute inset-0 bg-cola-950/60"
+            className="absolute inset-0 bg-marca-950/60"
             onClick={() => setAberto(false)}
           />
           <aside className="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-casco shadow-xl">
