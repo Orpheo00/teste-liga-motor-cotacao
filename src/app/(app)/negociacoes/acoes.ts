@@ -12,7 +12,8 @@ import { UFS } from "@/lib/ufs";
 
 // Cadastro da negociação: cliente e veículo.
 
-const vazioParaNulo = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
+// Campo ausente também vira nulo: o vendedor não recebe o campo "base" no formulário.
+const vazioParaNulo = (v: unknown) => (v == null || (typeof v === "string" && v.trim() === "") ? null : v);
 
 const esquemaNegociacao = z.object({
   cliente_nome: z.string().trim().min(2, "Informe o nome do cliente.").max(120),
