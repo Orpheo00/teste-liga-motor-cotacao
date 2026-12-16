@@ -62,7 +62,7 @@ async function criarUsuariosDeTeste() {
   const gerarSenha = () => randomBytes(9).toString("base64url");
   const usuarios = [
     {
-      email: process.env.SEED_ADMIN_EMAIL ?? "admin@farol.example.com",
+      email: process.env.SEED_ADMIN_EMAIL ?? "admin@carmim.example.com",
       senha: process.env.SEED_ADMIN_SENHA || gerarSenha(),
       nome: "Ana Administradora",
       papel: "admin" as const,
@@ -70,7 +70,7 @@ async function criarUsuariosDeTeste() {
       whatsapp: "11999990001",
     },
     {
-      email: process.env.SEED_VENDEDOR_EMAIL ?? "vendedor@farol.example.com",
+      email: process.env.SEED_VENDEDOR_EMAIL ?? "vendedor@carmim.example.com",
       senha: process.env.SEED_VENDEDOR_SENHA || gerarSenha(),
       nome: "Vítor Vendedor",
       papel: "vendedor" as const,
