@@ -43,8 +43,9 @@ Precisa de Node.js 20.9 ou mais novo e de um projeto no [Supabase](https://supab
 
    1. [supabase/migrations/0001_schema.sql](supabase/migrations/0001_schema.sql) — tabelas e gatilhos
    2. [supabase/migrations/0002_acesso.sql](supabase/migrations/0002_acesso.sql) — permissões (RLS) e a função da proposta pública
+   3. [supabase/migrations/0003_tentativas_de_login.sql](supabase/migrations/0003_tentativas_de_login.sql) — limite de tentativas de entrada
 
-   Sem a CLI, dá no mesmo abrir o *SQL Editor* do Supabase e rodar o conteúdo dos dois arquivos,
+   Sem a CLI, dá no mesmo abrir o *SQL Editor* do Supabase e rodar o conteúdo dos três arquivos,
    nessa ordem.
 
 3. **Configure o ambiente.** Copie `.env.example` para `.env.local` e preencha com os dados de
@@ -126,6 +127,9 @@ está no código.
 
 - Sem login só se abre a tela de entrada e uma proposta, pelo link dela. O link usa um código
   aleatório, não o número da cotação.
+- Depois de 5 senhas erradas seguidas, o e-mail espera 10 minutos para tentar de novo; nesse tempo
+  nem a senha certa entra. A contagem fica no banco e vale também para e-mail sem cadastro, para
+  a tela não revelar quem tem conta.
 - As permissões estão no banco (RLS): o vendedor lê a configuração e trabalha só nas negociações
   dele; só o administrador grava na Configuração; quem não está logado não lê tabela nenhuma.
 - O preço é sempre calculado no servidor. A cotação é gravada pelo servidor e um gatilho do banco

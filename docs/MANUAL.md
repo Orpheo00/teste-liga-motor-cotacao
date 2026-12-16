@@ -7,6 +7,9 @@ Do cliente à proposta em cinco passos. Vale para o computador e para o celular.
 Abra o endereço do app e entre com o seu e-mail e a sua senha. Você cai no **Início**, com o resumo
 do dia: negociações abertas, propostas enviadas hoje e vendas do mês.
 
+Se errar a senha, a tela avisa quantas tentativas restam. Depois de 5 erros seguidos, o e-mail
+fica 10 minutos sem poder entrar, mesmo com a senha certa; é só esperar e tentar de novo.
+
 ![Tela de entrada](imagens/00-login.png)
 
 ![Início, com o resumo do dia](imagens/08-inicio.png)

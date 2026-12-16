@@ -45,6 +45,11 @@ campo a campo, e aceita a entrada de qualquer outro caso em JSON.
 **Reajuste por tabela nova.** Em vez de editar a tabela em uso, o caminho sugerido é criar outra
 copiando a atual, com nova data de início; a anterior é encerrada na véspera.
 
+**Limite de tentativas de entrada.** Cinco senhas erradas seguidas bloqueiam o e-mail por 10
+minutos. A contagem é por e-mail e fica no banco, numa tabela que só o servidor acessa, então vale
+em qualquer navegador ou aparelho. O efeito colateral é conhecido: quem souber o e-mail de alguém
+consegue deixá-lo 10 minutos sem entrar errando a senha de propósito.
+
 **Marca.** "Motor Cotação" é o nome do sistema neste teste e aparece no login, no menu e na
 proposta; fica em um arquivo só (`src/lib/marca.ts`). As cores são as do site da Liga Proteção
 Patrimonial: laranja `#ffaa00`, amarelo `#ffc100`, marrom `#614948`, escuro `#1e1715` e creme
