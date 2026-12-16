@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cx } from "@/lib/formatos";
+import { BotaoDeTema } from "./botao-de-tema";
 import { Logo } from "./logo";
 
 interface Item {
@@ -73,7 +74,7 @@ function Navegacao({ admin, aoNavegar }: { admin: boolean; aoNavegar?: () => voi
       {GRUPOS.filter((g) => !g.soAdmin || admin).map((grupo, i) => (
         <div key={grupo.titulo ?? i}>
           {grupo.titulo ? (
-            <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-marinho-300 uppercase">
+            <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-cola-300 uppercase">
               {grupo.titulo}
             </p>
           ) : null}
@@ -91,10 +92,10 @@ function Navegacao({ admin, aoNavegar }: { admin: boolean; aoNavegar?: () => voi
                       "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
                       aceso
                         ? "bg-white/10 font-medium text-white ring-1 ring-white/10"
-                        : "text-marinho-100 hover:bg-white/5 hover:text-white",
+                        : "text-cola-100 hover:bg-white/5 hover:text-white",
                     )}
                   >
-                    <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-ambar-400" : "text-marinho-300")} />
+                    <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-cereja-400" : "text-cola-300")} />
                     {item.rotulo}
                   </Link>
                 </li>
@@ -122,17 +123,18 @@ export function Estrutura({
     <div className="border-t border-white/10 p-3">
       <div className="px-3 pb-2">
         <p className="truncate text-sm font-medium text-white">{usuario.nome}</p>
-        <p className="truncate text-xs text-marinho-300">
+        <p className="truncate text-xs text-cola-300">
           {usuario.papel}
           {usuario.base ? ` · ${usuario.base}` : ""}
         </p>
       </div>
+      <BotaoDeTema estilo="menu" />
       <form action={sair}>
         <button
           type="submit"
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-marinho-100 hover:bg-white/5 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-cola-100 hover:bg-white/5 hover:text-white"
         >
-          <LogOut className="h-4 w-4 text-marinho-300" />
+          <LogOut className="h-4 w-4 text-cola-300" />
           Sair
         </button>
       </form>
@@ -142,7 +144,7 @@ export function Estrutura({
   return (
     <div className="min-h-dvh lg:pl-64">
       {/* Menu fixo no computador */}
-      <aside className="nao-imprimir fixed inset-y-0 left-0 hidden w-64 flex-col bg-marinho-900 lg:flex">
+      <aside className="nao-imprimir fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-white/5 bg-casco lg:flex">
         <div className="px-5 pt-5 pb-2">
           <Link href="/" aria-label="Início">
             <Logo claro />
@@ -153,18 +155,21 @@ export function Estrutura({
       </aside>
 
       {/* Barra do celular */}
-      <header className="nao-imprimir sticky top-0 z-30 flex h-14 items-center justify-between bg-marinho-900 px-4 lg:hidden">
+      <header className="nao-imprimir sticky top-0 z-30 flex h-14 items-center justify-between bg-casco px-4 lg:hidden">
         <Link href="/" aria-label="Início">
           <Logo claro />
         </Link>
-        <button
-          type="button"
-          onClick={() => setAberto(true)}
-          aria-label="Abrir menu"
-          className="rounded-lg p-2 text-white hover:bg-white/10"
-        >
-          <Menu className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-1">
+          <BotaoDeTema estilo="sobreEscuro" />
+          <button
+            type="button"
+            onClick={() => setAberto(true)}
+            aria-label="Abrir menu"
+            className="rounded-lg p-2 text-white hover:bg-white/10"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </header>
 
       {aberto ? (
@@ -172,10 +177,10 @@ export function Estrutura({
           <button
             type="button"
             aria-label="Fechar menu"
-            className="absolute inset-0 bg-marinho-950/60"
+            className="absolute inset-0 bg-cola-950/60"
             onClick={() => setAberto(false)}
           />
-          <aside className="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-marinho-900 shadow-xl">
+          <aside className="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-casco shadow-xl">
             <div className="flex items-center justify-between px-5 pt-4 pb-1">
               <Logo claro />
               <button

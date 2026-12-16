@@ -70,7 +70,7 @@ export function EditorDeComposicao({
   return (
     <div className="space-y-6">
       {outras.length > 0 ? (
-        <div className="flex flex-wrap items-end gap-2 rounded-lg border border-areia-200 bg-areia-50 p-3">
+        <div className="flex flex-wrap items-end gap-2 rounded-lg border border-pessego-200 bg-pessego-50 p-3">
           <label className="min-w-0 flex-1">
             <span className="mb-1 block text-xs font-medium text-slate-600">Copiar a composição de outra regional</span>
             <Selecao value={copiarDe} onChange={(e) => setCopiarDe(e.target.value)}>
@@ -99,18 +99,18 @@ export function EditorDeComposicao({
       ) : null}
 
       <section>
-        <h3 className="text-sm font-semibold text-marinho-900">Serviços ({itens.length})</h3>
+        <h3 className="text-sm font-semibold text-cola-900">Serviços ({itens.length})</h3>
         <p className="text-xs text-slate-500">A ordem daqui é a ordem em que aparecem na cotação e na proposta.</p>
         {itens.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-dashed border-areia-300 px-3 py-4 text-center text-sm text-slate-500">
+          <p className="mt-3 rounded-lg border border-dashed border-pessego-300 px-3 py-4 text-center text-sm text-slate-500">
             Nenhum serviço nesta regional.
           </p>
         ) : (
           <ol className="mt-3 space-y-1.5">
             {itens.map((item, i) => (
-              <li key={item.servico} className="flex flex-wrap items-center gap-2 rounded-lg border border-areia-200 bg-white p-2">
+              <li key={item.servico} className="flex flex-wrap items-center gap-2 rounded-lg border border-pessego-200 bg-superficie p-2">
                 <span className="w-6 text-center text-xs text-slate-400 tabular-nums">{i + 1}</span>
-                <span className="min-w-0 flex-1 basis-56 text-sm text-marinho-900">{nomeDoServico(item.servico)}</span>
+                <span className="min-w-0 flex-1 basis-56 text-sm text-cola-900">{nomeDoServico(item.servico)}</span>
                 <Entrada
                   value={item.detalhe ?? ""}
                   onChange={(e) => {
@@ -179,19 +179,19 @@ export function EditorDeComposicao({
       </section>
 
       <section>
-        <h3 className="text-sm font-semibold text-marinho-900">Adicionais oferecidos ({extras.length})</h3>
+        <h3 className="text-sm font-semibold text-cola-900">Adicionais oferecidos ({extras.length})</h3>
         <p className="text-xs text-slate-500">
           O vendedor só pode marcar os adicionais desta lista, pelo preço daqui.
         </p>
         {extras.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-dashed border-areia-300 px-3 py-4 text-center text-sm text-slate-500">
+          <p className="mt-3 rounded-lg border border-dashed border-pessego-300 px-3 py-4 text-center text-sm text-slate-500">
             Nenhum adicional oferecido nesta regional.
           </p>
         ) : (
           <ul className="mt-3 space-y-1.5">
             {extras.map((extra, i) => (
-              <li key={extra.adicional} className="flex flex-wrap items-center gap-2 rounded-lg border border-areia-200 bg-white p-2">
-                <span className="min-w-0 flex-1 basis-48 text-sm text-marinho-900">{nomeDoAdicional(extra.adicional)}</span>
+              <li key={extra.adicional} className="flex flex-wrap items-center gap-2 rounded-lg border border-pessego-200 bg-superficie p-2">
+                <span className="min-w-0 flex-1 basis-48 text-sm text-cola-900">{nomeDoAdicional(extra.adicional)}</span>
                 <CampoDinheiro
                   className="w-36"
                   valor={extra.preco_centavos}
@@ -244,11 +244,11 @@ export function EditorDeComposicao({
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-areia-200 pt-4">
+      <div className="flex flex-wrap items-center gap-3 border-t border-pessego-200 pt-4">
         <Botao onClick={salvar} disabled={salvando || !alterado}>
           {salvando ? "Salvando…" : "Salvar composição"}
         </Botao>
-        {alterado && !salvando ? <span className="text-sm text-ambar-700">Há alterações não salvas.</span> : null}
+        {alterado && !salvando ? <span className="text-sm text-amber-700">Há alterações não salvas.</span> : null}
       </div>
       {retorno?.erro ? <Aviso tipo="erro">{retorno.erro}</Aviso> : null}
       {retorno?.ok ? <Aviso tipo="ok">{retorno.ok}</Aviso> : null}

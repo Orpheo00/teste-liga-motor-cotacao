@@ -5,7 +5,7 @@ import { LinkBotao } from "@/components/ui/basicos";
 export default function NaoEncontrado() {
   return (
     <div className="mx-auto max-w-md py-16 text-center">
-      <h1 className="font-display text-2xl font-semibold text-marinho-900">Não encontramos essa página</h1>
+      <h1 className="font-display text-2xl font-semibold text-cola-900">Não encontramos essa página</h1>
       <p className="mt-2 text-sm text-slate-600">
         O registro pode ter sido apagado ou pertencer a outro vendedor. Confira o endereço ou volte para o funil.
       </p>

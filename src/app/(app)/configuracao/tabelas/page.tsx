@@ -48,7 +48,7 @@ export default async function Tabelas() {
               <section key={regional.id}>
                 <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-600 uppercase">{regional.nome}</h2>
                 {daRegional.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-areia-300 bg-white/60 px-3 py-4 text-sm text-ambar-700">
+                  <p className="rounded-lg border border-dashed border-pessego-300 bg-superficie/60 px-3 py-4 text-sm text-amber-700">
                     Sem tabela: não dá para cotar nesta regional.
                   </p>
                 ) : (
@@ -66,7 +66,7 @@ export default async function Tabelas() {
                       return (
                         <Cartao key={t.id} className="flex flex-wrap items-center gap-3 p-4">
                           <div className="min-w-0 flex-1 basis-64">
-                            <p className="font-semibold text-marinho-900">{t.nome}</p>
+                            <p className="font-semibold text-cola-900">{t.nome}</p>
                             <p className="text-sm text-slate-600">
                               De {dataBr(t.vigente_de)} {t.vigente_ate ? `até ${dataBr(t.vigente_ate)}` : "em diante"} ·
                               adesão {reais(t.adesao_padrao_centavos)} · {contagem} faixas
@@ -87,7 +87,7 @@ export default async function Tabelas() {
         </div>
 
         <Cartao className="h-fit p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Nova tabela</h2>
+          <h2 className="text-base font-semibold text-cola-900">Nova tabela</h2>
           <p className="mt-1 text-xs text-slate-500">
             Para reajustar preços: crie uma tabela nova copiando a atual, mude os valores e deixe a antiga encerrar
             na véspera. As cotações já feitas continuam como foram geradas.
@@ -135,8 +135,8 @@ export default async function Tabelas() {
                   ))}
                 </Selecao>
               </Campo>
-              <label className="flex items-start gap-2 text-sm text-marinho-900">
-                <input type="checkbox" name="encerrar_anteriores" defaultChecked className="mt-0.5 accent-marinho-800" />
+              <label className="flex items-start gap-2 text-sm text-cola-900">
+                <input type="checkbox" name="encerrar_anteriores" defaultChecked className="mt-0.5 accent-cola-800" />
                 Encerrar na véspera as tabelas abertas desta regional
               </label>
             </div>

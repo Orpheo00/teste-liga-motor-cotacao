@@ -40,7 +40,7 @@ export default async function Bases() {
                 </Campo>
               </div>
               <fieldset className="mt-3">
-                <legend className="text-sm font-medium text-marinho-900">Regionais atendidas</legend>
+                <legend className="text-sm font-medium text-cola-900">Regionais atendidas</legend>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {(regionais ?? []).map((r) => {
                     const marcada = atende(b.id, r.id);
@@ -49,10 +49,10 @@ export default async function Bases() {
                         key={r.id}
                         className={cx(
                           "flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm",
-                          marcada ? "border-marinho-300 bg-marinho-50" : "border-areia-200",
+                          marcada ? "border-cola-300 bg-cola-50" : "border-pessego-200",
                         )}
                       >
-                        <input type="checkbox" name="regionais" value={r.id} defaultChecked={marcada} className="accent-marinho-800" />
+                        <input type="checkbox" name="regionais" value={r.id} defaultChecked={marcada} className="accent-cola-800" />
                         {r.nome}
                       </label>
                     );
@@ -66,7 +66,7 @@ export default async function Bases() {
             <Formulario
               acao={apagarBase.bind(null, b.id)}
               confirmar={`Apagar a base ${b.nome}?`}
-              className="mt-3 border-t border-areia-200 pt-3"
+              className="mt-3 border-t border-pessego-200 pt-3"
             >
               <BotaoEnviar variante="perigo" tamanho="sm" salvando="Apagando…">
                 Apagar base
@@ -76,7 +76,7 @@ export default async function Bases() {
         ))}
 
         <Cartao className="p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Nova base</h2>
+          <h2 className="text-base font-semibold text-cola-900">Nova base</h2>
           <Formulario acao={criarBase} limparAoSalvar className="mt-3">
             <div className="grid gap-3 sm:grid-cols-[1fr_9rem]">
               <Campo rotulo="Nome">

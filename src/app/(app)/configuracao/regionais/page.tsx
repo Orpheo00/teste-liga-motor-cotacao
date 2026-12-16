@@ -26,7 +26,7 @@ export default async function Regionais() {
       />
 
       {semRegional.length > 0 ? (
-        <p className="mb-4 rounded-lg border border-ambar-200 bg-ambar-50 px-3 py-2 text-sm text-ambar-700">
+        <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-700">
           Estados sem regional (não dá para cotar neles): {semRegional.map((u) => u.sigla).join(", ")}.
         </p>
       ) : null}
@@ -46,7 +46,7 @@ export default async function Regionais() {
                 <p className="pb-2.5 text-xs text-slate-500">id: {r.id}</p>
               </div>
               <fieldset className="mt-4">
-                <legend className="text-sm font-medium text-marinho-900">Estados</legend>
+                <legend className="text-sm font-medium text-cola-900">Estados</legend>
                 <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6 lg:grid-cols-9">
                   {UFS.map((uf) => {
                     const dono = donoDaUf.get(uf.sigla);
@@ -57,10 +57,10 @@ export default async function Regionais() {
                         title={dono && !daqui ? `${uf.nome}: hoje em ${nomeDaRegional.get(dono)}` : uf.nome}
                         className={cx(
                           "flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1.5 text-sm",
-                          daqui ? "border-marinho-300 bg-marinho-50" : "border-areia-200",
+                          daqui ? "border-cola-300 bg-cola-50" : "border-pessego-200",
                         )}
                       >
-                        <input type="checkbox" name="ufs" value={uf.sigla} defaultChecked={daqui} className="accent-marinho-800" />
+                        <input type="checkbox" name="ufs" value={uf.sigla} defaultChecked={daqui} className="accent-cola-800" />
                         <span className="font-medium">{uf.sigla}</span>
                         {dono && !daqui ? <span className="truncate text-[10px] text-slate-400">{nomeDaRegional.get(dono)}</span> : null}
                       </label>
@@ -78,7 +78,7 @@ export default async function Regionais() {
             <Formulario
               acao={apagarRegional.bind(null, r.id)}
               confirmar={`Apagar a regional ${r.nome}? Os estados dela ficam sem regional.`}
-              className="mt-3 border-t border-areia-200 pt-3"
+              className="mt-3 border-t border-pessego-200 pt-3"
             >
               <BotaoEnviar variante="perigo" tamanho="sm" salvando="Apagando…">
                 Apagar regional
@@ -88,7 +88,7 @@ export default async function Regionais() {
         ))}
 
         <Cartao className="p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Nova regional</h2>
+          <h2 className="text-base font-semibold text-cola-900">Nova regional</h2>
           <Formulario acao={criarRegional} limparAoSalvar className="mt-3">
             <div className="flex flex-wrap items-end gap-3">
               <Campo rotulo="Nome" className="w-full max-w-xs">

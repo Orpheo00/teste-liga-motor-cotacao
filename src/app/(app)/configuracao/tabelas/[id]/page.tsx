@@ -93,7 +93,7 @@ export default async function EditarTabela({
       <div className="space-y-6">
         <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-marinho-900">Vigência e dados da tabela</h2>
+            <h2 className="text-base font-semibold text-cola-900">Vigência e dados da tabela</h2>
             <Formulario acao={salvarTabela.bind(null, tabela.id)} className="mt-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Campo rotulo="Nome" className="sm:col-span-2">
@@ -125,7 +125,7 @@ export default async function EditarTabela({
           </Cartao>
 
           <Cartao className="h-fit p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-marinho-900">Apagar tabela</h2>
+            <h2 className="text-base font-semibold text-cola-900">Apagar tabela</h2>
             <p className="mt-1 text-sm text-slate-600">
               Apaga a tabela e todas as faixas dela. As cotações já geradas não mudam. Para só tirar de uso,
               preencha o &quot;vale até&quot;.
@@ -143,7 +143,7 @@ export default async function EditarTabela({
         </div>
 
         <Cartao className="min-w-0 p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Faixas e valores</h2>
+          <h2 className="text-base font-semibold text-cola-900">Faixas e valores</h2>
           <p className="text-sm text-slate-600">As faixas são por categoria de veículo. Escolha a categoria para editar.</p>
 
           <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Categoria">
@@ -160,8 +160,8 @@ export default async function EditarTabela({
                   className={cx(
                     "rounded-full border px-3 py-1.5 text-sm font-medium",
                     ativa
-                      ? "border-marinho-900 bg-marinho-900 text-white"
-                      : "border-areia-300 bg-white text-marinho-800 hover:bg-areia-100",
+                      ? "border-cola-900 bg-cola-900 text-white"
+                      : "border-pessego-300 bg-superficie text-cola-800 hover:bg-pessego-100",
                     total === 0 && !ativa && "opacity-60",
                   )}
                 >

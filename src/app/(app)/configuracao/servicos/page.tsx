@@ -22,7 +22,7 @@ export default async function Servicos() {
       />
 
       <Cartao className="mb-6 p-4 sm:p-5">
-        <h2 className="text-base font-semibold text-marinho-900">Novo serviço</h2>
+        <h2 className="text-base font-semibold text-cola-900">Novo serviço</h2>
         <Formulario acao={criarServico} limparAoSalvar className="mt-3">
           <div className="grid gap-3 sm:grid-cols-[1fr_10rem]">
             <Campo rotulo="Nome">
@@ -44,7 +44,7 @@ export default async function Servicos() {
         </Formulario>
       </Cartao>
 
-      <h2 className="mb-3 text-base font-semibold text-marinho-900">Cadastrados ({servicos?.length ?? 0})</h2>
+      <h2 className="mb-3 text-base font-semibold text-cola-900">Cadastrados ({servicos?.length ?? 0})</h2>
       <ul className="space-y-2">
         {(servicos ?? []).map((s) => {
           const usadoEm = planosQueUsam(s.id);

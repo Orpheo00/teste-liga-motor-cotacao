@@ -23,7 +23,7 @@ export function Logo({ claro = false, className }: { claro?: boolean; className?
         <span
           className={cx(
             "block font-display text-lg font-semibold tracking-tight",
-            claro ? "text-white" : "text-marinho-900",
+            claro ? "text-white" : "text-cola-900",
           )}
         >
           {MARCA.nome}
@@ -31,7 +31,7 @@ export function Logo({ claro = false, className }: { claro?: boolean; className?
         <span
           className={cx(
             "mt-0.5 block text-[10px] font-medium tracking-[0.14em] uppercase",
-            claro ? "text-ambar-300" : "text-ambar-700",
+            claro ? "text-cereja-300" : "text-cereja-700",
           )}
         >
           Proteção veicular

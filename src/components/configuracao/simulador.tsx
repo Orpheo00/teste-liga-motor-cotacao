@@ -13,7 +13,7 @@ export function Simulador({ exemplo }: { exemplo: string }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div>
-        <label htmlFor="entrada-do-simulador" className="mb-1.5 block text-sm font-medium text-marinho-900">
+        <label htmlFor="entrada-do-simulador" className="mb-1.5 block text-sm font-medium text-cola-900">
           Entrada (JSON)
         </label>
         <AreaDeTexto
@@ -42,15 +42,15 @@ export function Simulador({ exemplo }: { exemplo: string }) {
         </div>
       </div>
       <div className="min-w-0">
-        <p className="mb-1.5 text-sm font-medium text-marinho-900">Resultado do motor</p>
+        <p className="mb-1.5 text-sm font-medium text-cola-900">Resultado do motor</p>
         {retorno?.erro ? <Aviso tipo="erro">{retorno.erro}</Aviso> : null}
         {retorno?.resultado ? (
-          <pre className="max-h-[32rem] overflow-auto rounded-lg border border-areia-200 bg-areia-50 p-3 text-xs">
+          <pre className="max-h-[32rem] overflow-auto rounded-lg border border-pessego-200 bg-pessego-50 p-3 text-xs">
             {JSON.stringify(retorno.resultado, null, 2)}
           </pre>
         ) : null}
         {!retorno ? (
-          <p className="rounded-lg border border-dashed border-areia-300 px-3 py-6 text-center text-sm text-slate-500">
+          <p className="rounded-lg border border-dashed border-pessego-300 px-3 py-6 text-center text-sm text-slate-500">
             O resultado aparece aqui, com os valores em centavos.
           </p>
         ) : null}

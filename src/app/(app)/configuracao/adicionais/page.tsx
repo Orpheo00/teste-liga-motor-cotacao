@@ -47,7 +47,7 @@ export default async function Adicionais() {
                 </div>
 
                 <label className="mt-3 flex items-start gap-2 text-sm text-slate-700">
-                  <input type="checkbox" name="aplicar_nos_planos" defaultChecked className="mt-0.5 accent-marinho-800" />
+                  <input type="checkbox" name="aplicar_nos_planos" defaultChecked className="mt-0.5 accent-cola-800" />
                   <span>
                     Aplicar este preço nos planos que oferecem o adicional
                     <span className="block text-xs text-slate-500">
@@ -61,7 +61,7 @@ export default async function Adicionais() {
                 </label>
 
                 <fieldset className="mt-4">
-                  <legend className="text-sm font-medium text-marinho-900">Não pode ir junto com</legend>
+                  <legend className="text-sm font-medium text-cola-900">Não pode ir junto com</legend>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {(adicionais ?? [])
                       .filter((o) => o.id !== a.id)
@@ -72,10 +72,10 @@ export default async function Adicionais() {
                             key={o.id}
                             className={cx(
                               "flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm",
-                              marcado ? "border-red-200 bg-red-50" : "border-areia-200",
+                              marcado ? "border-red-200 bg-red-50" : "border-pessego-200",
                             )}
                           >
-                            <input type="checkbox" name="conflitos" value={o.id} defaultChecked={marcado} className="accent-marinho-800" />
+                            <input type="checkbox" name="conflitos" value={o.id} defaultChecked={marcado} className="accent-cola-800" />
                             {o.nome}
                           </label>
                         );
@@ -90,7 +90,7 @@ export default async function Adicionais() {
               <Formulario
                 acao={apagarAdicional.bind(null, a.id)}
                 confirmar={`Apagar "${a.nome}"? Ele sai de todos os planos.`}
-                className="mt-3 border-t border-areia-200 pt-3"
+                className="mt-3 border-t border-pessego-200 pt-3"
               >
                 <BotaoEnviar variante="perigo" tamanho="sm" salvando="Apagando…">
                   Apagar adicional
@@ -101,7 +101,7 @@ export default async function Adicionais() {
         })}
 
         <Cartao className="p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Novo adicional</h2>
+          <h2 className="text-base font-semibold text-cola-900">Novo adicional</h2>
           <Formulario acao={criarAdicional} limparAoSalvar className="mt-3">
             <div className="grid gap-3 sm:grid-cols-[1fr_9rem]">
               <Campo rotulo="Nome">

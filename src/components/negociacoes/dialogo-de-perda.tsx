@@ -31,15 +31,15 @@ export function DialogoDePerda({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="titulo-perda">
-      <button type="button" aria-label="Fechar" className="absolute inset-0 bg-marinho-950/55" onClick={aoFechar} />
+      <button type="button" aria-label="Fechar" className="absolute inset-0 bg-cola-950/55" onClick={aoFechar} />
       <form
-        className="relative w-full max-w-md rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl"
+        className="relative w-full max-w-md rounded-t-2xl bg-superficie p-5 shadow-xl sm:rounded-2xl"
         onSubmit={(e) => {
           e.preventDefault();
           aoConfirmar(motivo);
         }}
       >
-        <h2 id="titulo-perda" className="text-lg font-semibold text-marinho-900">
+        <h2 id="titulo-perda" className="text-lg font-semibold text-cola-900">
           Marcar como perdida
         </h2>
         <p className="mt-1 text-sm text-slate-600">Por que a negociação de {cliente} não vai fechar?</p>
@@ -50,7 +50,7 @@ export function DialogoDePerda({
               key={m}
               type="button"
               onClick={() => setMotivo(m)}
-              className="rounded-full border border-areia-300 px-3 py-1 text-xs text-marinho-800 hover:bg-areia-100"
+              className="rounded-full border border-pessego-300 px-3 py-1 text-xs text-cola-800 hover:bg-pessego-100"
             >
               {m}
             </button>

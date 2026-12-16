@@ -1,9 +1,11 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { falhou, type EstadoForm } from "@/lib/formulario";
 import { supabaseConfigurado } from "@/lib/supabase/env";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
+import { COOKIE_DO_TEMA, OPCOES_DO_COOKIE_DO_TEMA, temaValido } from "@/lib/tema";
 
 /** Só aceita voltar para um caminho interno do app. */
 function destinoSeguro(voltar: FormDataEntryValue | null): string {
@@ -34,6 +36,10 @@ export async function entrar(_estado: EstadoForm, dados: FormData): Promise<Esta
     await db.auth.signOut();
     return falhou("Seu acesso está desativado. Fale com o administrador.");
   }
+
+  // A escolha de modo claro ou escuro acompanha a pessoa em qualquer navegador.
+  const tema = data.user.user_metadata?.tema;
+  if (temaValido(tema)) (await cookies()).set(COOKIE_DO_TEMA, tema, OPCOES_DO_COOKIE_DO_TEMA);
 
   redirect(destinoSeguro(dados.get("voltar")));
 }

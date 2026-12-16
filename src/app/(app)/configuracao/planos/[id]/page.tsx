@@ -71,7 +71,7 @@ export default async function EditarPlano({
       <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
         <div className="space-y-4">
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-marinho-900">Dados do plano</h2>
+            <h2 className="text-base font-semibold text-cola-900">Dados do plano</h2>
             <Formulario acao={salvarPlano.bind(null, plano.id)} className="mt-3">
               <div className="space-y-3">
                 <Campo rotulo="Nome">
@@ -95,7 +95,7 @@ export default async function EditarPlano({
                   </Campo>
                 </div>
                 <fieldset>
-                  <legend className="text-sm font-medium text-marinho-900">Regionais atendidas</legend>
+                  <legend className="text-sm font-medium text-cola-900">Regionais atendidas</legend>
                   <p className="text-xs text-slate-500">O plano só aparece na cotação das regionais marcadas.</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {todas.map((r) => {
@@ -105,10 +105,10 @@ export default async function EditarPlano({
                           key={r.id}
                           className={cx(
                             "flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm",
-                            marcada ? "border-marinho-300 bg-marinho-50" : "border-areia-200",
+                            marcada ? "border-cola-300 bg-cola-50" : "border-pessego-200",
                           )}
                         >
-                          <input type="checkbox" name="regionais" value={r.id} defaultChecked={marcada} className="accent-marinho-800" />
+                          <input type="checkbox" name="regionais" value={r.id} defaultChecked={marcada} className="accent-cola-800" />
                           {r.nome}
                         </label>
                       );
@@ -123,7 +123,7 @@ export default async function EditarPlano({
           </Cartao>
 
           <Cartao className="p-4 sm:p-5">
-            <h2 className="text-base font-semibold text-marinho-900">Apagar plano</h2>
+            <h2 className="text-base font-semibold text-cola-900">Apagar plano</h2>
             <p className="mt-1 text-sm text-slate-600">
               Tira o plano das cotações novas e apaga as mensalidades dele nas tabelas. As cotações já geradas não
               mudam.
@@ -141,7 +141,7 @@ export default async function EditarPlano({
         </div>
 
         <Cartao className="min-w-0 p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">O que o plano inclui</h2>
+          <h2 className="text-base font-semibold text-cola-900">O que o plano inclui</h2>
           <p className="text-sm text-slate-600">A composição é por regional. Escolha a regional para editar.</p>
 
           <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Regional">
@@ -158,8 +158,8 @@ export default async function EditarPlano({
                   className={cx(
                     "rounded-full border px-3 py-1.5 text-sm font-medium",
                     ativa
-                      ? "border-marinho-900 bg-marinho-900 text-white"
-                      : "border-areia-300 bg-white text-marinho-800 hover:bg-areia-100",
+                      ? "border-cola-900 bg-cola-900 text-white"
+                      : "border-pessego-300 bg-superficie text-cola-800 hover:bg-pessego-100",
                     !atende && !ativa && "opacity-60",
                   )}
                 >

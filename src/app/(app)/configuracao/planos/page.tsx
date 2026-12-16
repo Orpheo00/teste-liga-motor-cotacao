@@ -33,7 +33,7 @@ export default async function Planos() {
             <Cartao key={p.id} className="flex flex-col p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="text-lg font-semibold text-marinho-900">{p.nome}</h2>
+                  <h2 className="text-lg font-semibold text-cola-900">{p.nome}</h2>
                   <p className="text-sm text-slate-600">{p.descricao}</p>
                 </div>
                 <Selo tom="azul">{NOMES_DE_TIPO[p.tipo_veiculo as TipoVeiculo]}</Selo>
@@ -41,7 +41,7 @@ export default async function Planos() {
               <p className="mt-3 text-xs text-slate-500">Ordem na cotação: {p.ordem}</p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {regionaisDoPlano.length === 0 ? (
-                  <li className="text-sm text-ambar-700">Não atende nenhuma regional: não aparece em cotação.</li>
+                  <li className="text-sm text-amber-700">Não atende nenhuma regional: não aparece em cotação.</li>
                 ) : (
                   regionaisDoPlano.map((r) => (
                     <li key={r}>
@@ -63,7 +63,7 @@ export default async function Planos() {
         })}
 
         <Cartao className="p-4 sm:p-5">
-          <h2 className="text-base font-semibold text-marinho-900">Novo plano</h2>
+          <h2 className="text-base font-semibold text-cola-900">Novo plano</h2>
           <Formulario acao={criarPlano} className="mt-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo rotulo="Nome" className="sm:col-span-2">

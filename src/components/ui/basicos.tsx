@@ -12,11 +12,11 @@ const BASE_BOTAO =
   "disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap";
 
 const VARIANTES: Record<Variante, string> = {
-  primario: "bg-marinho-900 text-white hover:bg-marinho-800",
-  destaque: "bg-ambar-500 text-marinho-950 hover:bg-ambar-400",
-  secundario: "border border-areia-300 bg-white text-marinho-900 hover:bg-areia-100",
-  fantasma: "text-marinho-700 hover:bg-areia-100",
-  perigo: "border border-red-200 bg-white text-red-700 hover:bg-red-50",
+  primario: "bg-cola-900 text-white hover:bg-cola-800",
+  destaque: "bg-cereja-500 text-white hover:bg-cereja-600",
+  secundario: "border border-pessego-300 bg-superficie text-cola-900 hover:bg-pessego-100",
+  fantasma: "text-cola-700 hover:bg-pessego-100",
+  perigo: "border border-red-200 bg-superficie text-red-700 hover:bg-red-50",
 };
 
 const TAMANHOS: Record<Tamanho, string> = {
@@ -48,8 +48,8 @@ export function LinkBotao({
 }
 
 export const CLASSES_ENTRADA =
-  "block h-10 w-full rounded-lg border border-areia-300 bg-white px-3 text-sm text-marinho-950 " +
-  "placeholder:text-slate-400 disabled:bg-areia-100 disabled:text-slate-500";
+  "block h-10 w-full rounded-lg border border-pessego-300 bg-superficie px-3 text-sm text-cola-950 " +
+  "placeholder:text-slate-400 disabled:bg-pessego-100 disabled:text-slate-500";
 
 export function Entrada({ className, ...props }: ComponentProps<"input">) {
   return <input className={cx(CLASSES_ENTRADA, className)} {...props} />;
@@ -76,7 +76,7 @@ export function Campo({
 }) {
   return (
     <label className={cx("block", className)}>
-      <span className="mb-1.5 block text-sm font-medium text-marinho-900">{rotulo}</span>
+      <span className="mb-1.5 block text-sm font-medium text-cola-900">{rotulo}</span>
       {children}
       {dica ? <span className="mt-1 block text-xs text-slate-500">{dica}</span> : null}
     </label>
@@ -85,15 +85,15 @@ export function Campo({
 
 export function Cartao({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cx("rounded-xl border border-areia-200 bg-white shadow-sm", className)} {...props} />
+    <div className={cx("rounded-xl border border-pessego-200 bg-superficie shadow-sm", className)} {...props} />
   );
 }
 
 type Tom = "neutro" | "azul" | "ambar" | "verde" | "vermelho";
 const TONS: Record<Tom, string> = {
-  neutro: "bg-areia-100 text-slate-700",
-  azul: "bg-marinho-100 text-marinho-800",
-  ambar: "bg-ambar-100 text-ambar-700",
+  neutro: "bg-pessego-100 text-slate-700",
+  azul: "bg-cola-100 text-cola-800",
+  ambar: "bg-amber-100 text-amber-700",
   verde: "bg-emerald-100 text-emerald-800",
   vermelho: "bg-red-100 text-red-800",
 };
@@ -121,10 +121,10 @@ export function Aviso({
   children: ReactNode;
 }) {
   const cores = {
-    info: "border-marinho-200 bg-marinho-50 text-marinho-900",
+    info: "border-cola-200 bg-cola-50 text-cola-900",
     erro: "border-red-200 bg-red-50 text-red-800",
     ok: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    atencao: "border-ambar-200 bg-ambar-50 text-ambar-700",
+    atencao: "border-amber-200 bg-amber-50 text-amber-700",
   }[tipo];
   return (
     <div role={tipo === "erro" ? "alert" : "status"} className={cx("rounded-lg border px-3 py-2 text-sm", cores, className)}>
@@ -145,7 +145,7 @@ export function CabecalhoDaPagina({
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-marinho-900">{titulo}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-cola-900">{titulo}</h1>
         {descricao ? <p className="mt-1 text-sm text-slate-600">{descricao}</p> : null}
       </div>
       {children ? <div className="flex flex-wrap items-center gap-2">{children}</div> : null}
@@ -155,8 +155,8 @@ export function CabecalhoDaPagina({
 
 export function Vazio({ titulo, children }: { titulo: string; children?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-areia-300 bg-white/60 px-6 py-10 text-center">
-      <p className="font-medium text-marinho-900">{titulo}</p>
+    <div className="rounded-xl border border-dashed border-pessego-300 bg-superficie/60 px-6 py-10 text-center">
+      <p className="font-medium text-cola-900">{titulo}</p>
       {children ? <div className="mt-2 text-sm text-slate-600">{children}</div> : null}
     </div>
   );

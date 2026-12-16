@@ -1,46 +1,223 @@
 @import "tailwindcss";
 
-/* Identidade Farol: azul-marinho, âmbar e um fundo areia. */
+/*
+ * Identidade do Motor Cotação na paleta "cherry cola":
+ *   #2b010b  #540012  #8f001a  #d4193c  #ff6b7a  #ffe7ea
+ * e, nos fundos do modo claro, na "peach sorbet":
+ *   #7a2e1e  #c24d33  #ff7a59  #ffa98a  #ffd6c2  #fff4ef
+ * Os tons intermediários são derivados dessas cores.
+ *
+ * Três escalas: `cola` (texto e preenchimentos da marca), `cereja` (destaque) e
+ * `pessego` (fundos e bordas neutros, em tom "peach sorbet" no modo claro e
+ * preto no escuro). `superficie` é o fundo dos cartões e `casco` o das áreas
+ * sempre escuras (menu, cabeçalho da proposta).
+ *
+ * O modo escuro não muda classe nenhuma: ele troca o valor das variáveis lá
+ * embaixo. Por isso texto, fundo e borda têm variáveis separadas onde o mesmo
+ * tom faz papéis diferentes (ex.: `cola-900` é texto escuro e também o fundo
+ * do botão principal).
+ */
 @theme inline {
   --font-sans: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-titulo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme {
-  --color-marinho-50: #eef3fa;
-  --color-marinho-100: #d9e4f2;
-  --color-marinho-200: #b3c8e4;
-  --color-marinho-300: #7fa2cf;
-  --color-marinho-400: #4d7bb5;
-  --color-marinho-500: #2f5c97;
-  --color-marinho-600: #22477a;
-  --color-marinho-700: #19365f;
-  --color-marinho-800: #12294a;
-  --color-marinho-900: #0b1f3a;
-  --color-marinho-950: #071527;
+@theme static {
+  --color-cola-50: #fff3f5;
+  --color-cola-100: #ffe7ea;
+  --color-cola-200: #ffc9cf;
+  --color-cola-300: #ffa3ad;
+  --color-cola-400: #ff6b7a;
+  --color-cola-500: #d4193c;
+  --color-cola-600: #b30d2b;
+  --color-cola-700: #8f001a;
+  --color-cola-800: #540012;
+  --color-cola-900: #2b010b;
+  --color-cola-950: #1f0108;
 
-  --color-ambar-50: #fff8e6;
-  --color-ambar-100: #feefc3;
-  --color-ambar-200: #fde08a;
-  --color-ambar-300: #fbcb52;
-  --color-ambar-400: #f8b62e;
-  --color-ambar-500: #f5a524;
-  --color-ambar-600: #d9860b;
-  --color-ambar-700: #b4660c;
+  --color-cereja-50: #fff0f2;
+  --color-cereja-100: #ffe1e5;
+  --color-cereja-200: #ffc2c9;
+  --color-cereja-300: #ff96a2;
+  --color-cereja-400: #ff6b7a;
+  --color-cereja-500: #d4193c;
+  --color-cereja-600: #b30d2b;
+  --color-cereja-700: #8f001a;
 
-  --color-areia-50: #faf8f4;
-  --color-areia-100: #f3efe7;
-  --color-areia-200: #e7e1d5;
-  --color-areia-300: #d5cdbd;
+  --color-pessego-50: #fff4ef;
+  --color-pessego-100: #ffe7dc;
+  --color-pessego-200: #ffd6c2;
+  --color-pessego-300: #f9bea4;
+
+  --color-superficie: #ffffff;
+  --color-casco: #2b010b;
+
+  /* Cinzas do texto puxados para o vinho, para não brigar com a paleta. */
+  --color-slate-400: #84696f;
+  --color-slate-500: #775c63;
+  --color-slate-600: #694e55;
+  --color-slate-700: #4d343b;
+
+  /* Papéis que mudam no modo escuro. No claro, repetem a escala. */
+  --text-color-cola-500: var(--color-cola-500);
+  --text-color-cola-600: var(--color-cola-600);
+  --text-color-cola-700: var(--color-cola-700);
+  --text-color-cola-800: var(--color-cola-800);
+  --text-color-cola-900: var(--color-cola-900);
+  --text-color-cola-950: var(--color-cola-950);
+  --background-color-cola-50: var(--color-cola-50);
+  --background-color-cola-100: var(--color-cola-100);
+  --background-color-cola-800: #730016;
+  --background-color-cola-900: var(--color-cola-800);
+  --background-color-cola-950: var(--color-cola-950);
+  --border-color-cola-100: var(--color-cola-100);
+  --border-color-cola-200: var(--color-cola-200);
+  --border-color-cola-300: var(--color-cola-300);
+  --border-color-cola-700: var(--color-cola-700);
+  --border-color-cola-800: var(--color-cola-800);
+  --border-color-cola-900: var(--color-cola-800);
+  --ring-color-cola-700: var(--color-cola-700);
+  --ring-color-cola-800: var(--color-cola-800);
+  --accent-color-cola-800: var(--color-cola-800);
+
+  --text-color-cereja-600: var(--color-cereja-600);
+  --text-color-cereja-700: var(--color-cereja-700);
+  --background-color-cereja-50: var(--color-cereja-50);
+  --background-color-cereja-100: var(--color-cereja-100);
+  --background-color-cereja-600: var(--color-cereja-600);
+  --border-color-cereja-200: var(--color-cereja-200);
+
+  /* Estados (erro, sucesso, atenção): escalas padrão, com papéis separados. */
+  --text-color-red-600: var(--color-red-600);
+  --text-color-red-700: var(--color-red-700);
+  --text-color-red-800: var(--color-red-800);
+  --background-color-red-50: var(--color-red-50);
+  --background-color-red-100: var(--color-red-100);
+  --border-color-red-200: var(--color-red-200);
+
+  --text-color-emerald-600: var(--color-emerald-600);
+  --text-color-emerald-700: var(--color-emerald-700);
+  --text-color-emerald-800: var(--color-emerald-800);
+  --background-color-emerald-50: var(--color-emerald-50);
+  --background-color-emerald-100: var(--color-emerald-100);
+  --border-color-emerald-200: var(--color-emerald-200);
+
+  --text-color-amber-600: var(--color-amber-600);
+  --text-color-amber-700: var(--color-amber-700);
+  --background-color-amber-50: var(--color-amber-50);
+  --background-color-amber-100: var(--color-amber-100);
+  --border-color-amber-200: var(--color-amber-200);
 }
 
 html {
   color-scheme: light;
+  --cor-do-foco: #d4193c;
+  --cor-do-veu: rgb(31 1 8 / 0.6);
+  /* Barras de rolagem: trilho no tom claro da paleta, barra no tom escuro. */
+  --rolagem-trilho: #ffd6c2;
+  --rolagem-barra: #7a2e1e;
+  --rolagem-barra-ativa: #5c2015;
+  scrollbar-color: var(--rolagem-barra) var(--rolagem-trilho);
+}
+
+/* Navegadores que ainda não entendem `scrollbar-color`. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--rolagem-trilho);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rolagem-barra);
+    border: 3px solid var(--rolagem-trilho);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--rolagem-barra-ativa);
+  }
+}
+
+/*
+ * Modo escuro. Fica dentro de `screen` para a impressão (e o "salvar em PDF"
+ * da proposta) sair sempre no claro.
+ */
+@media screen {
+  html[data-tema="escuro"] {
+    color-scheme: dark;
+    --cor-do-foco: #ff6b7a;
+    --cor-do-veu: rgb(0 0 0 / 0.78);
+    --rolagem-trilho: #ffe7ea;
+    --rolagem-barra: #8f001a;
+    --rolagem-barra-ativa: #540012;
+
+    --color-pessego-50: #000000;
+    --color-pessego-100: #1c1c1c;
+    --color-pessego-200: #3d0d18;
+    --color-pessego-300: #631626;
+
+    --color-superficie: #0e0e0e;
+    --color-casco: #080808;
+
+    --color-slate-400: #9a8a8d;
+    --color-slate-500: #b5a5a8;
+    --color-slate-600: #cfc1c4;
+    --color-slate-700: #e5dadc;
+
+    --text-color-cola-500: #ff6b7a;
+    --text-color-cola-600: #ff8c98;
+    --text-color-cola-700: #ffc0c7;
+    --text-color-cola-800: #ffd5da;
+    --text-color-cola-900: #ffe7ea;
+    --text-color-cola-950: #ffe7ea;
+    --background-color-cola-50: #25070e;
+    --background-color-cola-100: #360a15;
+    --background-color-cola-800: #a80f2a;
+    --background-color-cola-900: #8f001a;
+    --background-color-cola-950: #0d0002;
+    --border-color-cola-100: #5a0f1e;
+    --border-color-cola-200: #6e1a2a;
+    --border-color-cola-300: #a32a3f;
+    --border-color-cola-700: #ff6b7a;
+    --border-color-cola-800: #ff6b7a;
+    --border-color-cola-900: #8f001a;
+    --ring-color-cola-700: #ff6b7a;
+    --ring-color-cola-800: #ff6b7a;
+    --accent-color-cola-800: #ff6b7a;
+
+    --text-color-cereja-600: #ff6b7a;
+    --text-color-cereja-700: #ff8c98;
+    --background-color-cereja-50: #25070e;
+    --background-color-cereja-100: #360a15;
+    --background-color-cereja-600: #e2334f;
+    --border-color-cereja-200: #7a1c2e;
+
+    --text-color-red-600: #ff8a8a;
+    --text-color-red-700: #ff9d9d;
+    --text-color-red-800: #ffb4b4;
+    --background-color-red-50: #4a0d12;
+    --background-color-red-100: #5c1118;
+    --border-color-red-200: #8a1c26;
+
+    --text-color-emerald-600: #34d399;
+    --text-color-emerald-700: #6ee7b7;
+    --text-color-emerald-800: #a7f3d0;
+    --background-color-emerald-50: #06281d;
+    --background-color-emerald-100: #083a2a;
+    --border-color-emerald-200: #0f5a41;
+
+    --text-color-amber-600: #fbbf24;
+    --text-color-amber-700: #fcd34d;
+    --background-color-amber-50: #33200a;
+    --background-color-amber-100: #45290b;
+    --border-color-amber-200: #7a4d12;
+  }
 }
 
 body {
-  background: var(--color-areia-50);
-  color: var(--color-marinho-950);
+  background: var(--color-pessego-50);
+  color: var(--text-color-cola-950);
   font-family: var(--font-sans);
 }
 
@@ -52,12 +229,18 @@ h3 {
 
 /* Foco visível em tudo o que é clicável. */
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--color-ambar-500);
+  outline: 2px solid var(--cor-do-foco);
   outline-offset: 2px;
 }
 
+/* Ícone e texto do botão de tema: cada um aparece em um modo só. */
+html[data-tema="escuro"] .so-no-claro,
+html:not([data-tema="escuro"]) .so-no-escuro {
+  display: none;
+}
+
 dialog::backdrop {
-  background: rgb(7 21 39 / 0.55);
+  background: var(--cor-do-veu);
 }
 
 @media print {
