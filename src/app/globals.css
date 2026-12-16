@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Identidade Farol: azul-marinho, âmbar e um fundo areia. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-titulo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-marinho-50: #eef3fa;
+  --color-marinho-100: #d9e4f2;
+  --color-marinho-200: #b3c8e4;
+  --color-marinho-300: #7fa2cf;
+  --color-marinho-400: #4d7bb5;
+  --color-marinho-500: #2f5c97;
+  --color-marinho-600: #22477a;
+  --color-marinho-700: #19365f;
+  --color-marinho-800: #12294a;
+  --color-marinho-900: #0b1f3a;
+  --color-marinho-950: #071527;
+
+  --color-ambar-50: #fff8e6;
+  --color-ambar-100: #feefc3;
+  --color-ambar-200: #fde08a;
+  --color-ambar-300: #fbcb52;
+  --color-ambar-400: #f8b62e;
+  --color-ambar-500: #f5a524;
+  --color-ambar-600: #d9860b;
+  --color-ambar-700: #b4660c;
+
+  --color-areia-50: #faf8f4;
+  --color-areia-100: #f3efe7;
+  --color-areia-200: #e7e1d5;
+  --color-areia-300: #d5cdbd;
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-areia-50);
+  color: var(--color-marinho-950);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* Foco visível em tudo o que é clicável. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ambar-500);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(7 21 39 / 0.55);
+}
+
+@media print {
+  .nao-imprimir {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
 }
