@@ -1,4 +1,4 @@
-import { reais } from "./motor/cotar";
+import { reais } from "./motor/dinheiro";
 
 export { reais };
 
@@ -80,3 +80,6 @@ export function identificador(nome: string, separador: "_" | "-" = "_"): string 
 }
 
 export const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(" ");
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const ehUuid = (v: string) => UUID.test(v);

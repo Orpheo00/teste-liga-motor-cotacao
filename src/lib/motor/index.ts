@@ -1,4 +1,5 @@
-export { cotar, reais } from "./cotar";
+export { cotar } from "./cotar";
+export { reais } from "./dinheiro";
 export { normalizar } from "./normalizar";
 export { aplicarCupom, dividirMeioParaCima, percentualBps } from "./arredondar";
 export { dataValida, hojeEmSaoPaulo, somarDias } from "./datas";
