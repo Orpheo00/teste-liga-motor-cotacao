@@ -1,0 +1,6 @@
+export { cotar, reais } from "./cotar";
+export { normalizar } from "./normalizar";
+export { aplicarCupom, dividirMeioParaCima, percentualBps } from "./arredondar";
+export { dataValida, hojeEmSaoPaulo, somarDias } from "./datas";
+export { localizarCategoria, localizarRegional, localizarTabela } from "./localizar";
+export * from "./tipos";
