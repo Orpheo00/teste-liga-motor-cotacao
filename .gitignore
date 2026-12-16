@@ -1,0 +1,33 @@
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+
+# testes
+/coverage
+
+# next.js
+/.next/
+/out/
+/build
+
+# diversos
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+
+# segredos: nenhum .env vai para o Git, só o modelo
+.env
+.env.*
+!.env.example
+
+# anotações locais de andamento
+PROGRESSO.md
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
