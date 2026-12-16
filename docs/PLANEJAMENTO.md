@@ -61,8 +61,24 @@ Nota visual (0 a 2 cada): proposta com cara de documento · funciona no celular 
 
 ## 3. Stack e arquitetura
 
-Stack da vaga: **Next.js (App Router) + TypeScript + Supabase (Postgres, Auth, RLS) + Vercel**.
-Tailwind para o visual, Vitest para os testes do motor, Zod para validar entradas.
+Stack da vaga: **React / Next.js (App Router) + TypeScript + Supabase (Postgres, Auth, RLS) +
+Vercel**. Todo o código é TypeScript, inclusive o motor, o importador de dados e os testes.
+
+O que é instalado, tudo dentro da pasta do projeto (`node_modules`), nada global:
+
+| Pacote | Para quê |
+|---|---|
+| `next`, `react`, `react-dom`, `typescript` | a aplicação |
+| `tailwindcss` | o visual |
+| `@supabase/supabase-js`, `@supabase/ssr` | banco e login |
+| `zod` | validação das entradas |
+| `vitest` | testes do motor |
+| `tsx` | rodar o importador do `dados.json` |
+| `@dnd-kit/core` | arrastar cartões no funil |
+| `lucide-react` | ícones |
+
+Pré-requisitos na máquina: Node.js 20 ou mais novo e Git. O deploy é pela integração da Vercel
+com o GitHub e o banco é o Supabase na nuvem, então não é preciso instalar CLI de nenhum dos dois.
 
 ```
 src/
