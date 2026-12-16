@@ -30,10 +30,21 @@ Precisa de Node.js 20.9 ou mais novo e de um projeto no [Supabase](https://supab
    npm install
    ```
 
-2. **Crie as tabelas.** No Supabase, abra o *SQL Editor* e rode, nesta ordem, o conteúdo de:
+2. **Crie as tabelas.** Com a CLI do Supabase, que já vem nas dependências:
+
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref SEU-PROJETO
+   npx supabase db push --remote
+   ```
+
+   O `db push` aplica, nesta ordem:
 
    1. [supabase/migrations/0001_schema.sql](supabase/migrations/0001_schema.sql) — tabelas e gatilhos
    2. [supabase/migrations/0002_acesso.sql](supabase/migrations/0002_acesso.sql) — permissões (RLS) e a função da proposta pública
+
+   Sem a CLI, dá no mesmo abrir o *SQL Editor* do Supabase e rodar o conteúdo dos dois arquivos,
+   nessa ordem.
 
 3. **Configure o ambiente.** Copie `.env.example` para `.env.local` e preencha com os dados de
    *Project Settings → API* do Supabase. O `.env.local` não vai para o Git.
@@ -41,8 +52,8 @@ Precisa de Node.js 20.9 ou mais novo e de um projeto no [Supabase](https://supab
    | Variável | O que é |
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | endereço do projeto |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave pública; o acesso dela é limitado pelo RLS |
-   | `SUPABASE_SERVICE_ROLE_KEY` | chave de serviço; só o servidor usa (grava cotações, cria usuários, roda o seed) |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave pública (*publishable* ou *anon*); o acesso dela é limitado pelo RLS |
+   | `SUPABASE_SERVICE_ROLE_KEY` | chave secreta (*secret* ou *service_role*); só o servidor usa (grava cotações, cria usuários, roda o seed) |
    | `NEXT_PUBLIC_APP_URL` | endereço do app |
    | `SEED_ADMIN_SENHA`, `SEED_VENDEDOR_SENHA` | senhas dos usuários de teste (em branco, o seed sorteia e mostra) |
 

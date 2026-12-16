@@ -77,9 +77,11 @@ O que é instalado, tudo dentro da pasta do projeto (`node_modules`), nada globa
 | `vitest` | testes do motor |
 | `tsx` | rodar o importador do `dados.json` |
 | `lucide-react` | ícones |
+| `supabase` (CLI, só em desenvolvimento) | aplicar as migrations no banco com `db push` |
 
 Pré-requisitos na máquina: Node.js 20 ou mais novo e Git. O deploy é pela integração da Vercel
-com o GitHub e o banco é o Supabase na nuvem, então não é preciso instalar CLI de nenhum dos dois.
+com o GitHub e o banco é o Supabase na nuvem; a CLI do Supabase entra como dependência do projeto,
+sem instalação global.
 
 ```
 src/

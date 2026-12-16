@@ -1,11 +1,15 @@
 # Como cotar
 
-Do cliente à proposta em quatro passos. Vale para o computador e para o celular.
+Do cliente à proposta em cinco passos. Vale para o computador e para o celular.
 
 ## 1. Entre no sistema
 
 Abra o endereço do app e entre com o seu e-mail e a sua senha. Você cai no **Início**, com o resumo
 do dia: negociações abertas, propostas enviadas hoje e vendas do mês.
+
+![Tela de entrada](imagens/00-login.png)
+
+![Início, com o resumo do dia](imagens/08-inicio.png)
 
 ## 2. Cadastre o cliente e o veículo
 
@@ -23,6 +27,8 @@ No menu, **Negociações → Nova negociação** (ou o botão **Nova negociaçã
 
 A negociação entra no funil como **Novo lead**.
 
+![Cadastro do cliente e do veículo, com a busca na tabela FIPE](imagens/01-nova-negociacao.png)
+
 ## 3. Monte a cotação
 
 A tela **Cotar** mostra os planos lado a lado, já com os preços da tabela vigente.
@@ -38,6 +44,8 @@ A tela **Cotar** mostra os planos lado a lado, já com os preços da tabela vige
 
 Os valores recalculam a cada ajuste. Quando estiver certo, clique em **Gerar cotação**.
 
+![Tela Cotar com o plano Principal escolhido, um adicional, cupom de 10% e adesão combinada](imagens/02-cotar.png)
+
 A cotação ganha um número e **não muda mais**, mesmo que a tabela de preços mude depois. Para
 mudar alguma coisa, gere outra: a mais recente passa a valer. A negociação vai para a etapa
 **Cotação**.
@@ -48,6 +56,8 @@ Se o veículo não tem cobertura (acima do teto, mais antigo que o ano mínimo, 
 lista), a tela explica o motivo no lugar dos planos. Clique em **Gravar como fora da tabela** para
 deixar registrado. Depois, mova a negociação para **Perdida** com esse motivo.
 
+![Veículo acima do teto: a tela explica o motivo e grava como fora da tabela](imagens/06-fora-da-tabela.png)
+
 ## 4. Envie a proposta
 
 Depois de gerar, você volta para a negociação. Na cotação mais recente:
@@ -57,9 +67,17 @@ Depois de gerar, você volta para a negociação. Na cotação mais recente:
 - **Copiar link:** para mandar por outro canal.
 - **Abrir proposta:** para ver o que o cliente vai ver.
 
+![Negociação com a cotação gerada e os botões de envio](imagens/03-cotacao-gerada.png)
+
 O cliente abre o link sem precisar de login. A proposta mostra os planos, o que cada um inclui, a
 mensalidade, a adesão, a participação, a validade e um botão para falar com você no WhatsApp. Ela
 também pode ser impressa ou salva em PDF.
+
+![Proposta que o cliente abre pelo link, sem login](imagens/04-proposta-publica.png)
+
+No celular, a mesma proposta fica assim:
+
+<img src="imagens/05-proposta-no-celular.png" alt="Proposta aberta no celular" width="320">
 
 ## 5. Acompanhe no funil
 
@@ -71,8 +89,12 @@ e Perdida.
 - Clique no cartão para abrir a negociação: dados do cliente e do veículo, as cotações com as
   propostas e o histórico do que aconteceu.
 
+![Funil com as negociações por etapa](imagens/07-funil.png)
+
 Todas as cotações, de todas as negociações, ficam em **Cotações**, com busca e o link da proposta
 de cada uma.
+
+![Histórico de cotações](imagens/09-cotacoes.png)
 
 ## Para o administrador
 
@@ -92,3 +114,11 @@ O menu **Configuração** só aparece para administrador.
 **Para reajustar preços:** em Tabelas de preços, crie uma **Nova tabela** copiando a atual, com a
 data em que começa a valer, e mude os valores nela. A tabela antiga é encerrada na véspera. As
 cotações já geradas continuam como estavam.
+
+![Editor de faixas e valores de uma tabela de preços](imagens/10-tabela-de-precos.png)
+
+**Para conferir os cálculos:** a tela **Conferência** roda os casos de conferência com a configuração
+que está valendo e mostra, campo a campo, o que não bate. No fim da página dá para colar a entrada
+de qualquer outro caso e ver o resultado do motor.
+
+![Conferência com os 10 casos batendo](imagens/11-conferencia.png)
