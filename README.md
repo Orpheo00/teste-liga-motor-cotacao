@@ -55,7 +55,6 @@ Precisa de Node.js 20.9 ou mais novo e de um projeto no [Supabase](https://supab
    | `NEXT_PUBLIC_SUPABASE_URL` | endereço do projeto |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave pública (*publishable* ou *anon*); o acesso dela é limitado pelo RLS |
    | `SUPABASE_SERVICE_ROLE_KEY` | chave secreta (*secret* ou *service_role*); só o servidor usa (grava cotações, cria usuários, roda o seed) |
-   | `NEXT_PUBLIC_APP_URL` | endereço do app |
    | `SEED_ADMIN_SENHA`, `SEED_VENDEDOR_SENHA` | senhas dos usuários de teste (em branco, o seed sorteia e mostra) |
 
 4. **Carregue os dados e crie os usuários de teste**
@@ -79,9 +78,13 @@ Precisa de Node.js 20.9 ou mais novo e de um projeto no [Supabase](https://supab
 
 ### Publicar na Vercel
 
-Importe o repositório na Vercel e cadastre as mesmas variáveis do `.env.local` em *Settings →
-Environment Variables*, com `NEXT_PUBLIC_APP_URL` apontando para o endereço publicado. Não há
-passo de build além do padrão do Next.js.
+Importe o repositório na Vercel e cadastre em *Settings → Environment Variables* as três variáveis
+do Supabase (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e
+`SUPABASE_SERVICE_ROLE_KEY`). Não há passo de build além do padrão do Next.js. O link da proposta
+usa o endereço em que o app está aberto, então não é preciso informar a URL publicada.
+
+No Supabase, deixe o cadastro público desligado (*Authentication → Sign In / Providers → Allow new
+users to sign up*): os usuários são criados só pelo administrador, na tela Usuários.
 
 ## Conferir os cálculos
 
