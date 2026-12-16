@@ -33,8 +33,10 @@ Nota visual (0 a 2 cada): proposta com cara de documento · funciona no celular 
 
 ## 2. Decisões de produto
 
-1. **Uma tela para cotar.** Cliente → veículo → planos lado a lado → ajustes → gerar. O vendedor
-   não troca de página nem perde o que digitou; os valores recalculam a cada ajuste.
+1. **Cotar em dois passos.** Primeiro o cliente e o veículo; depois os planos lado a lado, os
+   ajustes e o gerar. A negociação já existe quando a cotação começa (dá para parar e voltar) e os
+   valores recalculam a cada ajuste. *(O plano inicial era uma tela só; na construção ficou mais
+   claro separar o cadastro da cotação.)*
 2. **O cálculo acontece no servidor, sempre lendo o banco.** Nada de preço no código. Se o
    administrador muda uma faixa, a próxima cotação já usa o valor novo.
 3. **Cotação é um retrato.** Ao gerar, tudo é copiado para a cotação (nomes, serviços como texto,
@@ -74,7 +76,6 @@ O que é instalado, tudo dentro da pasta do projeto (`node_modules`), nada globa
 | `zod` | validação das entradas |
 | `vitest` | testes do motor |
 | `tsx` | rodar o importador do `dados.json` |
-| `@dnd-kit/core` | arrastar cartões no funil |
 | `lucide-react` | ícones |
 
 Pré-requisitos na máquina: Node.js 20 ou mais novo e Git. O deploy é pela integração da Vercel
@@ -90,8 +91,8 @@ src/
   app/login/
 supabase/
   migrations/       schema, RLS, funções
-  seed/             importador do dados.json
-tests/              os 10 casos + casos extras por regra
+scripts/            importador do dados.json e usuários de teste
+tests/              os 10 casos, casos extras por regra e a ida e volta pelo banco
 docs/               este plano e o manual de como cotar
 ```
 
@@ -206,7 +207,8 @@ neles que um motor "quase certo" erra.
 | — | Login | E-mail e senha; marca da seguradora |
 | Início | Resumo do dia | Negociações abertas, propostas enviadas, vendas; propostas vencendo; atalho para nova negociação |
 | Negociações | Funil | Colunas por etapa; arrastar no desktop, "mover para" no celular; Perdida pede motivo |
-| Negociações | Nova negociação | Cliente → veículo (busca FIPE ou digitação manual) → planos lado a lado → adicionais, cupom, adesão → Gerar cotação |
+| Negociações | Nova negociação | Cliente → veículo (busca FIPE ou digitação manual) → Salvar e ver os planos |
+| Negociações | Cotar | Planos lado a lado → adicionais, cupom, adesão → Gerar cotação |
 | Negociações | Detalhe | Dados, histórico, cotações da negociação, nova cotação, copiar link, enviar por WhatsApp |
 | Cotações | Histórico | Todas as cotações com número, cliente, veículo, status, validade e link da proposta |
 | Pública | Proposta `/p/[token]` | Documento com a marca: cliente, veículo, planos, serviços, adesão, participação, validade, vendedor; imprimir/PDF |
