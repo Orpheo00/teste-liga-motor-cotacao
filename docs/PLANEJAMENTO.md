@@ -56,8 +56,9 @@ Nota visual (0 a 2 cada): proposta com cara de documento · funciona no celular 
    caso de data antiga, como o P08, pela própria tela.
 9. **Tela de Conferência** (Configuração): roda os 10 casos contra o banco em produção e aceita
    colar a entrada de um caso novo em JSON. Quem avalia confere sem depender de digitação.
-10. **Marca própria.** Proposta de nome: **Farol Proteção Veicular** ("Seu caminho, protegido"),
-    azul-marinho com âmbar. Nome fictício; aplicada no login, no menu e na proposta.
+10. **Marca própria.** **Motor Cotação** ("Seu caminho, protegido"), na paleta "cherry cola",
+    com fundos "peach sorbet" no modo claro e preto no modo escuro. Nome fictício; aplicada no
+    login, no menu e na proposta. (A primeira versão se chamava Farol, em azul-marinho com âmbar.)
 
 ---
 
@@ -293,7 +294,7 @@ feat(config): planos e composição por regional
 feat(config): tabelas de preços e faixas
 feat(config): usuários
 feat(config): conferência dos casos
-feat(marca): identidade Farol
+feat(marca): identidade visual
 docs: manual de como cotar e README
 ```
 

@@ -44,8 +44,18 @@ campo a campo, e aceita a entrada de qualquer outro caso em JSON.
 **Reajuste por tabela nova.** Em vez de editar a tabela em uso, o caminho sugerido é criar outra
 copiando a atual, com nova data de início; a anterior é encerrada na véspera.
 
-**Marca.** "Farol Proteção Veicular" é fictícia: nome, cores e logotipo foram criados para o teste
-e aplicados no login, no menu e na proposta.
+**Marca.** "Motor Cotação" é um nome fictício, usado só neste teste, e aparece no login, no menu
+e na proposta; fica em um arquivo só (`src/lib/marca.ts`). As cores da marca vêm da paleta
+"cherry cola" (`#2b010b`, `#540012`, `#8f001a`, `#d4193c`, `#ff6b7a`, `#ffe7ea`). No modo claro os
+fundos usam a paleta "peach sorbet" (`#fff4ef`, `#ffd6c2`, `#ffa98a`, `#ff7a59`, `#c24d33`,
+`#7a2e1e`); no modo escuro o fundo é preto e os detalhes continuam na cherry cola. As barras de
+rolagem seguem a mesma regra: trilho no tom claro, barra no tom escuro.
+
+**Modo claro e escuro.** O botão fica no menu, na tela de entrada e na proposta. A escolha é
+gravada em um cookie, para a página já chegar na cor certa, e no cadastro do usuário, para
+acompanhar a pessoa em outro navegador ou aparelho. A impressão da proposta sai sempre no claro.
+Verde, âmbar e vermelho continuam fora da paleta de propósito: são os avisos de sucesso, atenção
+e erro, que precisam se distinguir da cor da marca.
 
 ## Como li as regras
 

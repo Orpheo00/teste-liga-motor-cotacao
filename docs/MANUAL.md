@@ -96,6 +96,15 @@ de cada uma.
 
 ![Histórico de cotações](imagens/09-cotacoes.png)
 
+## Modo claro e escuro
+
+O botão **Modo escuro** fica no rodapé do menu (no celular, o ícone de lua na barra de cima). A
+escolha fica salva no seu usuário: vale nas próximas vezes e em outros aparelhos em que você
+entrar. A proposta do cliente tem o mesmo botão no cabeçalho. No modo claro o fundo é pêssego; no
+escuro, preto.
+
+![Tela Cotar no modo escuro](imagens/12-modo-escuro.png)
+
 ## Para o administrador
 
 O menu **Configuração** só aparece para administrador.

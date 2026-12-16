@@ -1,4 +1,4 @@
-# Motor de cotações — Farol Proteção Veicular
+# Motor Cotação — motor de cotações de proteção veicular
 
 Sistema em que o vendedor emite uma negociação de proteção veicular do começo ao fim: cadastra o
 cliente e o veículo, cota os planos com as tabelas de preço, ajusta (plano, adicionais, cupom,
@@ -13,7 +13,7 @@ Teste prático Pancore — Desenvolvedor(a) Full Stack Júnior.
 - **Planejamento:** [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md)
 - **Regras do teste:** [docs/playbook.md](docs/playbook.md)
 
-"Farol Proteção Veicular" é uma marca fictícia, criada para o teste.
+"Motor Cotação" é o nome dado ao sistema neste teste; a marca que aparece nas telas é fictícia.
 
 ## Stack
 
