@@ -329,7 +329,7 @@ function Origem({ rotulo, valor }: { rotulo: string; valor: string | null }) {
   return (
     <div className="min-w-0">
       <dt className="text-slate-500">{rotulo}</dt>
-      <dd className="truncate font-medium text-marinho-900" title={valor ?? ""}>
+      <dd className="font-medium break-words text-marinho-900">
         {valor ?? "—"}
       </dd>
     </div>
@@ -411,7 +411,7 @@ function CartaoDoPlano({
       </Botao>
 
       {plano.adicionais.length > 0 ? (
-        <fieldset className="mt-5">
+        <fieldset className="mt-5 min-w-0">
           <legend className="text-sm font-medium text-marinho-900">Adicionais</legend>
           <ul className="mt-2 space-y-1.5">
             {plano.adicionais.map((adicional) => {
@@ -435,7 +435,7 @@ function CartaoDoPlano({
                         disabled={bloqueado}
                         onChange={() => aoAlternarAdicional(adicional.adicional)}
                       />
-                      <span className="truncate">{adicional.nome}</span>
+                      <span className="min-w-0 break-words">{adicional.nome}</span>
                     </span>
                     <span className="shrink-0 text-slate-600 tabular-nums">
                       {adicional.preco_centavos > 0 ? `+ ${reais(adicional.preco_centavos)}` : "Sem custo"}

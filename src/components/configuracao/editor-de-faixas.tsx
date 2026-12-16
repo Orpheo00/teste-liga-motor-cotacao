@@ -178,21 +178,21 @@ export function EditorDeFaixas({
           Nenhuma faixa nesta categoria: veículos dela saem como &quot;sem faixa de preço&quot; nesta tabela.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-areia-200">
+        <div className="relative overflow-x-auto rounded-lg border border-areia-200">
           <table className="w-full min-w-max border-collapse text-sm">
             <thead>
               <tr className="bg-areia-50 text-left text-xs font-medium text-slate-600">
-                <th className="px-2 py-2">FIPE de</th>
-                <th className="px-2 py-2">FIPE até</th>
-                <th className="px-2 py-2">Adesão própria</th>
-                <th className="px-2 py-2">Participação</th>
-                <th className="px-2 py-2 text-center">Rastreador</th>
+                <th className="px-1.5 py-2">FIPE de</th>
+                <th className="px-1.5 py-2">FIPE até</th>
+                <th className="px-1.5 py-2">Adesão própria</th>
+                <th className="px-1.5 py-2">Participação</th>
+                <th className="px-1.5 py-2 text-center">Rastreador</th>
                 {planos.map((p) => (
-                  <th key={p.id} className="px-2 py-2">
+                  <th key={p.id} className="px-1.5 py-2">
                     Mensal. {p.nome}
                   </th>
                 ))}
-                <th className="px-2 py-2">
+                <th className="px-1.5 py-2">
                   <span className="sr-only">Tirar</span>
                 </th>
               </tr>
@@ -200,24 +200,24 @@ export function EditorDeFaixas({
             <tbody>
               {linhas.map((l, i) => (
                 <tr key={l.chave} className="border-t border-areia-200 align-top">
-                  <td className="px-2 py-1.5">
-                    <CampoDinheiro className="w-36" valor={l.de} aoMudar={(v) => mudar(l.chave, { de: v })} />
+                  <td className="px-1.5 py-1.5">
+                    <CampoDinheiro className="w-[8.5rem]" valor={l.de} aoMudar={(v) => mudar(l.chave, { de: v })} />
                   </td>
-                  <td className="px-2 py-1.5">
-                    <CampoDinheiro className="w-36" valor={l.ate} aoMudar={(v) => mudar(l.chave, { ate: v })} />
+                  <td className="px-1.5 py-1.5">
+                    <CampoDinheiro className="w-[8.5rem]" valor={l.ate} aoMudar={(v) => mudar(l.chave, { ate: v })} />
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td className="px-1.5 py-1.5">
                     <CampoDinheiro
-                      className="w-32"
+                      className="w-28"
                       valor={l.adesao}
                       placeholder="padrão"
                       aoMudar={(v) => mudar(l.chave, { adesao: v })}
                     />
                   </td>
-                  <td className="px-2 py-1.5">
+                  <td className="px-1.5 py-1.5">
                     <div className="flex gap-1.5">
                       <Selecao
-                        className="w-32"
+                        className="!w-32 shrink-0"
                         value={l.tipo}
                         aria-label={`Tipo de participação da linha ${i + 1}`}
                         onChange={(e) => mudar(l.chave, { tipo: e.target.value as Linha["tipo"] })}
@@ -227,12 +227,12 @@ export function EditorDeFaixas({
                       </Selecao>
                       {l.tipo === "fixa" ? (
                         <CampoDinheiro
-                          className="w-32"
+                          className="w-28 shrink-0"
                           valor={l.participacao}
                           aoMudar={(v) => mudar(l.chave, { participacao: v })}
                         />
                       ) : (
-                        <div className="relative w-32">
+                        <div className="relative w-28 shrink-0">
                           <Entrada
                             value={l.percentual}
                             inputMode="decimal"
@@ -248,7 +248,7 @@ export function EditorDeFaixas({
                       )}
                     </div>
                   </td>
-                  <td className="px-2 py-1.5 text-center">
+                  <td className="px-1.5 py-1.5 text-center">
                     <input
                       type="checkbox"
                       checked={l.rastreador}
@@ -260,14 +260,14 @@ export function EditorDeFaixas({
                   {planos.map((p) => (
                     <td key={p.id} className="px-2 py-1.5">
                       <CampoDinheiro
-                        className="w-32"
+                        className="w-28"
                         valor={l.mensalidades[p.id] ?? null}
                         placeholder="não vende"
                         aoMudar={(v) => mudar(l.chave, { mensalidades: { ...l.mensalidades, [p.id]: v } })}
                       />
                     </td>
                   ))}
-                  <td className="px-2 py-1.5">
+                  <td className="px-1.5 py-1.5">
                     <Botao
                       variante="fantasma"
                       tamanho="sm"

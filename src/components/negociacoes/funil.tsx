@@ -178,7 +178,7 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                       <p className="mt-1 line-clamp-2 text-xs text-red-700">{c.motivoPerda}</p>
                     ) : null}
                     <div className="mt-2 flex items-center justify-between gap-2 border-t border-areia-100 pt-2">
-                      <span className="truncate text-[11px] text-slate-400">
+                      <span className="min-w-0 text-[11px] leading-tight text-slate-400">
                         {mostrarVendedor && c.vendedor ? `${c.vendedor} · ` : ""}
                         {dataBr(c.atualizadoEm)}
                       </span>
@@ -186,7 +186,7 @@ export function Funil({ cartoes, mostrarVendedor }: { cartoes: CartaoDoFunil[]; 
                         aria-label={`Mover ${c.cliente} para outra etapa`}
                         value={c.etapa}
                         onChange={(e) => mover(c, e.target.value as Etapa)}
-                        className="h-7 max-w-[8.5rem] rounded-md border border-areia-300 bg-white px-1.5 text-xs text-marinho-800"
+                        className="h-7 w-[7.25rem] shrink-0 rounded-md border border-areia-300 bg-white px-1.5 text-xs text-marinho-800"
                       >
                         {ETAPAS.map((e) => (
                           <option key={e.id} value={e.id}>

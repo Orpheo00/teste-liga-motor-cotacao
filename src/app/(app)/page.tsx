@@ -114,7 +114,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       </Cartao>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 text-base font-semibold text-marinho-900">Propostas vencendo</h2>
           {vencendo.length === 0 ? (
             <Vazio titulo="Nenhuma proposta vencendo">As propostas das negociações abertas estão em dia.</Vazio>
@@ -141,7 +141,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
           )}
         </section>
 
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 text-base font-semibold text-marinho-900">Mexidas por último</h2>
           {lista.length === 0 ? (
             <Vazio titulo="Nenhuma negociação ainda">
