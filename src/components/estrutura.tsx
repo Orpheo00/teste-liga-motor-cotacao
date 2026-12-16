@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
   Building2,
+  ChevronDown,
   ClipboardCheck,
   FileText,
   Home,
@@ -33,7 +34,15 @@ interface Item {
   exato?: boolean;
 }
 
-const GRUPOS: { titulo?: string; soAdmin?: boolean; itens: Item[] }[] = [
+interface Grupo {
+  titulo?: string;
+  soAdmin?: boolean;
+  /** Quantos itens ficam sempre à vista; o resto abre pela seta do título. */
+  aVista?: number;
+  itens: Item[];
+}
+
+const GRUPOS: Grupo[] = [
   { itens: [{ href: "/", rotulo: "Início", icone: Home, exato: true }] },
   {
     titulo: "Negociações",
@@ -49,6 +58,7 @@ const GRUPOS: { titulo?: string; soAdmin?: boolean; itens: Item[] }[] = [
   {
     titulo: "Configuração",
     soAdmin: true,
+    aVista: 3,
     itens: [
       { href: "/configuracao/regionais", rotulo: "Regionais", icone: MapPinned },
       { href: "/configuracao/bases", rotulo: "Bases", icone: Building2 },
@@ -64,46 +74,72 @@ const GRUPOS: { titulo?: string; soAdmin?: boolean; itens: Item[] }[] = [
 
 function Navegacao({ admin, aoNavegar }: { admin: boolean; aoNavegar?: () => void }) {
   const caminho = usePathname();
+  // Grupos abertos ou fechados na mão; sem escolha, abre se a página atual estiver escondida.
+  const [escolha, setEscolha] = useState<Record<string, boolean>>({});
   const ativo = (item: Item) =>
     item.exato
       ? caminho === item.href || (item.href === "/negociacoes" && /^\/negociacoes\/(?!nova)/.test(caminho))
       : caminho === item.href || caminho.startsWith(`${item.href}/`);
 
   return (
-    <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Menu principal">
-      {GRUPOS.filter((g) => !g.soAdmin || admin).map((grupo, i) => (
-        <div key={grupo.titulo ?? i}>
-          {grupo.titulo ? (
-            <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-cola-300 uppercase">
-              {grupo.titulo}
-            </p>
-          ) : null}
-          <ul className="space-y-0.5">
-            {grupo.itens.map((item) => {
-              const Icone = item.icone;
-              const aceso = ativo(item);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={aoNavegar}
-                    aria-current={aceso ? "page" : undefined}
-                    className={cx(
-                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                      aceso
-                        ? "bg-white/10 font-medium text-white ring-1 ring-white/10"
-                        : "text-cola-100 hover:bg-white/5 hover:text-white",
-                    )}
-                  >
-                    <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-cereja-400" : "text-cola-300")} />
-                    {item.rotulo}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+    <nav
+      className="flex-1 space-y-5 overflow-y-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      aria-label="Menu principal"
+    >
+      {GRUPOS.filter((g) => !g.soAdmin || admin).map((grupo, i) => {
+        const chave = grupo.titulo ?? String(i);
+        const recolhe = grupo.aVista != null && grupo.itens.length > grupo.aVista;
+        const escondidos = recolhe ? grupo.itens.slice(grupo.aVista) : [];
+        const aberto = escolha[chave] ?? escondidos.some(ativo);
+        const itens = recolhe && !aberto ? grupo.itens.slice(0, grupo.aVista) : grupo.itens;
+        const classeDoTitulo = "text-[11px] font-semibold tracking-[0.12em] text-cola-300 uppercase";
+
+        return (
+          <div key={chave}>
+            {grupo.titulo && recolhe ? (
+              <button
+                type="button"
+                onClick={() => setEscolha((e) => ({ ...e, [chave]: !aberto }))}
+                aria-expanded={aberto}
+                title={aberto ? "Mostrar menos" : `Mostrar mais ${escondidos.length} itens`}
+                className={cx(
+                  classeDoTitulo,
+                  "mb-1.5 flex w-full items-center justify-between rounded-md px-3 py-1 hover:bg-white/5 hover:text-white",
+                )}
+              >
+                {grupo.titulo}
+                <ChevronDown className={cx("h-4 w-4 transition-transform", aberto && "rotate-180")} aria-hidden />
+              </button>
+            ) : grupo.titulo ? (
+              <p className={cx(classeDoTitulo, "mb-1.5 px-3")}>{grupo.titulo}</p>
+            ) : null}
+            <ul className="space-y-0.5">
+              {itens.map((item) => {
+                const Icone = item.icone;
+                const aceso = ativo(item);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={aoNavegar}
+                      aria-current={aceso ? "page" : undefined}
+                      className={cx(
+                        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+                        aceso
+                          ? "bg-white/10 font-medium text-white ring-1 ring-white/10"
+                          : "text-cola-100 hover:bg-white/5 hover:text-white",
+                      )}
+                    >
+                      <Icone className={cx("h-4 w-4 shrink-0", aceso ? "text-cereja-400" : "text-cola-300")} />
+                      {item.rotulo}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }
