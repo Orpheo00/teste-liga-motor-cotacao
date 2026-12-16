@@ -132,5 +132,8 @@ export async function salvarComposicao(
   if (e2) return { erro: mensagemDoBanco(e2) };
 
   revalidatePath(`/configuracao/planos/${planoId}`);
-  return { ok: `Composição salva: ${servicos.length} serviços e ${adicionais.length} adicionais.` };
+  const quantos = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+  return {
+    ok: `Composição salva: ${quantos(servicos.length, "serviço", "serviços")} e ${quantos(adicionais.length, "adicional", "adicionais")}.`,
+  };
 }
