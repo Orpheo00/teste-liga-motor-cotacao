@@ -13,7 +13,8 @@ Teste prático Pancore — Desenvolvedor(a) Full Stack Júnior.
 - **Planejamento:** [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md)
 - **Regras do teste:** [docs/playbook.md](docs/playbook.md)
 
-"Motor Cotação" é o nome dado ao sistema neste teste; a marca que aparece nas telas é fictícia.
+"Motor Cotação" é o nome dado ao sistema neste teste. As cores seguem as do site da Liga Proteção
+Patrimonial e o símbolo é o SVG recebido para o teste.
 
 ## Stack
 

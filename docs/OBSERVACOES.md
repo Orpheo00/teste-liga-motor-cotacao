@@ -44,18 +44,20 @@ campo a campo, e aceita a entrada de qualquer outro caso em JSON.
 **Reajuste por tabela nova.** Em vez de editar a tabela em uso, o caminho sugerido é criar outra
 copiando a atual, com nova data de início; a anterior é encerrada na véspera.
 
-**Marca.** "Motor Cotação" é um nome fictício, usado só neste teste, e aparece no login, no menu
-e na proposta; fica em um arquivo só (`src/lib/marca.ts`). As cores da marca vêm da paleta
-"cherry cola" (`#2b010b`, `#540012`, `#8f001a`, `#d4193c`, `#ff6b7a`, `#ffe7ea`). No modo claro os
-fundos usam a paleta "peach sorbet" (`#fff4ef`, `#ffd6c2`, `#ffa98a`, `#ff7a59`, `#c24d33`,
-`#7a2e1e`); no modo escuro o fundo é preto e os detalhes continuam na cherry cola. As barras de
-rolagem seguem a mesma regra: trilho no tom claro, barra no tom escuro.
+**Marca.** "Motor Cotação" é o nome do sistema neste teste e aparece no login, no menu e na
+proposta; fica em um arquivo só (`src/lib/marca.ts`). As cores são as do site da Liga Proteção
+Patrimonial: laranja `#ffaa00`, amarelo `#ffc100`, marrom `#614948`, escuro `#1e1715` e creme
+`#faf1e5`. O símbolo é o SVG recebido para o teste, na cor original. No modo claro o fundo é
+branco; no escuro é preto, com os detalhes no laranja. As barras de rolagem acompanham: trilho
+claro e barra escura no modo claro, e o inverso no escuro. Os botões cheios usam texto escuro
+sobre o laranja, como no site, porque texto branco ali não daria leitura.
 
 **Modo claro e escuro.** O botão fica no menu, na tela de entrada e na proposta. A escolha é
 gravada em um cookie, para a página já chegar na cor certa, e no cadastro do usuário, para
 acompanhar a pessoa em outro navegador ou aparelho. A impressão da proposta sai sempre no claro.
-Verde, âmbar e vermelho continuam fora da paleta de propósito: são os avisos de sucesso, atenção
-e erro, que precisam se distinguir da cor da marca.
+Verde e vermelho ficam fora da paleta de propósito: são os avisos de sucesso e de erro. O âmbar
+dos avisos de atenção é vizinho do laranja da marca; por isso aparece sempre em faixa de aviso,
+com ícone e texto.
 
 ## Como li as regras
 

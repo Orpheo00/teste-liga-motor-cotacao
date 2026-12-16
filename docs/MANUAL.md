@@ -100,7 +100,7 @@ de cada uma.
 
 O botão **Modo escuro** fica no rodapé do menu (no celular, o ícone de lua na barra de cima). A
 escolha fica salva no seu usuário: vale nas próximas vezes e em outros aparelhos em que você
-entrar. A proposta do cliente tem o mesmo botão no cabeçalho. No modo claro o fundo é pêssego; no
+entrar. A proposta do cliente tem o mesmo botão no cabeçalho. No modo claro o fundo é branco; no
 escuro, preto.
 
 ![Tela Cotar no modo escuro](imagens/12-modo-escuro.png)
