@@ -67,4 +67,12 @@ dialog::backdrop {
   body {
     background: #fff;
   }
+  /* No papel a lista de serviços sai inteira, sem o "ver mais". */
+  details.servicos-da-proposta::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  details.servicos-da-proposta > summary {
+    display: none;
+  }
 }
