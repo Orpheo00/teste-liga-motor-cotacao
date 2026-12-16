@@ -209,6 +209,7 @@ create table public.cotacoes (
   criada_em                  timestamptz not null default now(),
   criada_por                 uuid not null references public.perfis (id),
   plano_escolhido            text,
+  plano_escolhido_nome       text,
   mensalidade_final_centavos integer,
   adesao_final_centavos      integer,
   participacao_centavos      bigint,
