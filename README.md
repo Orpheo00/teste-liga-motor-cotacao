@@ -88,23 +88,17 @@ users to sign up*): os usuários são criados só pelo administrador, na tela Us
 
 ## Conferir os cálculos
 
+No app, logado como administrador, **Configuração → Conferência** roda os 10 casos de conferência
+do `dados.json` contra o banco de verdade e mostra campo a campo o que não bate. Na mesma tela dá
+para colar a entrada de qualquer outro caso em JSON e ver a resposta do motor.
+
 ```bash
-npm test          # motor, os 10 casos de conferência e a ida e volta pelo banco
 npm run typecheck
 npm run lint
 ```
 
-- [tests/motor/casos.test.ts](tests/motor/casos.test.ts) roda os 10 casos de conferência do
-  `dados.json` e exige cada campo igual, ao centavo.
-- [tests/motor/regras.test.ts](tests/motor/regras.test.ts) tem testes por regra (R1 a R25),
-  inclusive as que os dados originais não exercitam: base com uma regional só, adesão própria da
-  faixa, rastreador, conflito entre adicionais, versão repetida em duas categorias.
-- [tests/catalogo/ida-e-volta.test.ts](tests/catalogo/ida-e-volta.test.ts) importa o `dados.json`
-  num banco em memória, remonta o catálogo como o app faz e exige o mesmo resultado do motor.
-
-No app, logado como administrador, **Configuração → Conferência** roda os mesmos casos contra o
-banco de verdade e mostra campo a campo o que não bate. Na mesma tela dá para colar a entrada de
-qualquer outro caso em JSON e ver a resposta do motor.
+Os testes automatizados do motor (Vitest) ficam fora do repositório, só na máquina de
+desenvolvimento.
 
 ## Como é organizado
 
@@ -122,12 +116,11 @@ src/
   components/        peças de tela
 supabase/migrations/ tabelas, gatilhos e permissões
 scripts/             importação do dados.json e usuários de teste
-tests/               testes do motor e do catálogo
 data/dados.json      os dados do teste
 ```
 
-O motor é uma função pura: não conhece banco nem tela. Nos testes o catálogo vem do `dados.json`;
-no app, do banco. Nenhum preço está no código.
+O motor é uma função pura: não conhece banco nem tela. O catálogo vem do banco e nenhum preço
+está no código.
 
 ## Segurança
 

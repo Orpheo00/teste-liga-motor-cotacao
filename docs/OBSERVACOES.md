@@ -8,7 +8,8 @@ O que decidi, como li as regras onde o playbook deixava margem, e o que ficou de
 tela. No app, o catálogo é montado a partir das tabelas do Supabase a cada cotação; nos testes, vem
 do `dados.json`. Nenhum preço está no código: se o administrador muda uma faixa, a próxima cotação
 já usa o valor novo. Um teste importa o `dados.json` num banco em memória e exige que o catálogo
-lido de volta dê o mesmo resultado, para garantir que o caminho do banco não muda a conta.
+lido de volta dê o mesmo resultado, para garantir que o caminho do banco não muda a conta. (Os
+testes automatizados ficam fora do repositório; no app, a tela Conferência faz a mesma checagem.)
 
 **Dinheiro é sempre inteiro, em centavos.** O arredondamento (meio centavo para cima) é feito com
 conta de inteiros, sem ponto flutuante.

@@ -75,7 +75,7 @@ O que é instalado, tudo dentro da pasta do projeto (`node_modules`), nada globa
 | `tailwindcss` | o visual |
 | `@supabase/supabase-js`, `@supabase/ssr` | banco e login |
 | `zod` | validação das entradas |
-| `vitest` | testes do motor |
+| `vitest` | testes do motor (a pasta `tests/` fica fora do repositório) |
 | `tsx` | rodar o importador do `dados.json` |
 | `lucide-react` | ícones |
 | `supabase` (CLI, só em desenvolvimento) | aplicar as migrations no banco com `db push` |
@@ -95,7 +95,6 @@ src/
 supabase/
   migrations/       schema, RLS, funções
 scripts/            importador do dados.json e usuários de teste
-tests/              os 10 casos, casos extras por regra e a ida e volta pelo banco
 docs/               este plano e o manual de como cotar
 ```
 

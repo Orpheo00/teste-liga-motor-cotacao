@@ -3,8 +3,12 @@
 /.pnp
 .pnp.*
 
-# testes
+# testes (ficam só na máquina de quem desenvolve)
+/tests
 /coverage
+
+# registros do navegador de testes
+/.playwright-mcp
 
 # next.js
 /.next/
