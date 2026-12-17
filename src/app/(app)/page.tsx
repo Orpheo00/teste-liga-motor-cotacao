@@ -39,7 +39,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
   const hoje = hojeEmSaoPaulo();
   const comecoDoMes = `${hoje.slice(0, 8)}01`;
 
-  const [{ data: negociacoes }, { count: enviadasHoje }, { count: vendasNoMes }] = await Promise.all([
+  const [{ data: negociacoes }, { count: enviadasHoje }, { data: idasParaVenda }] = await Promise.all([
     db
       .from("negociacoes")
       .select(
@@ -54,13 +54,20 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       .gte("criado_em", inicioDoDia(hoje)),
     db
       .from("negociacao_eventos")
-      .select("id", { count: "exact", head: true })
+      .select("negociacao_id")
       .eq("tipo", "etapa_alterada")
       .eq("para_etapa", "venda")
-      .gte("criado_em", inicioDoDia(comecoDoMes)),
+      .gte("criado_em", inicioDoDia(comecoDoMes))
+      .limit(2000),
   ]);
 
   const lista = (negociacoes ?? []) as unknown as Linha[];
+  // Venda do mês é a negociação que foi para Venda neste mês e continua lá:
+  // a que voltou de etapa, ou foi e voltou mais de uma vez, não conta em dobro.
+  const emVenda = new Set(lista.filter((n) => n.etapa === "venda").map((n) => n.id));
+  const vendasNoMes = new Set(
+    ((idasParaVenda ?? []) as { negociacao_id: string }[]).map((e) => e.negociacao_id).filter((id) => emVenda.has(id)),
+  ).size;
   const abertas = lista.filter((n) => ETAPAS_ABERTAS.includes(n.etapa));
   const porEtapa = (etapa: Etapa) => lista.filter((n) => n.etapa === etapa).length;
   const ultimaOk = (n: Linha) =>
@@ -93,7 +100,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
       <div className="grid gap-3 sm:grid-cols-3">
         <Indicador rotulo="Negociações abertas" valor={abertas.length} href="/negociacoes" detalhe="Novo lead, cotação e em negociação" />
         <Indicador rotulo="Propostas enviadas hoje" valor={enviadasHoje ?? 0} href="/cotacoes" detalhe="Envios registrados pelo WhatsApp" />
-        <Indicador rotulo="Vendas no mês" valor={vendasNoMes ?? 0} href="/negociacoes" detalhe={`Desde ${dataBr(comecoDoMes)}`} />
+        <Indicador rotulo="Vendas no mês" valor={vendasNoMes} href="/negociacoes" detalhe={`Desde ${dataBr(comecoDoMes)}`} />
       </div>
 
       <Cartao className="mt-6 p-4 sm:p-5">
