@@ -8,7 +8,7 @@ planos, tabelas de preços e usuários na Configuração.
 
 Teste prático Pancore — Desenvolvedor(a) Full Stack Júnior.
 
-- **Como cotar:** [docs/MANUAL.md](docs/MANUAL.md)
+- **Como cotar:** [docs/MANUAL.md](docs/MANUAL.md) (ou em PDF: [docs/MANUAL.pdf](docs/MANUAL.pdf))
 - **Decisões e o que ficou de fora:** [docs/OBSERVACOES.md](docs/OBSERVACOES.md)
 - **Planejamento:** [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md)
 - **Regras do teste:** [docs/playbook.md](docs/playbook.md)
